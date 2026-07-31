@@ -1,0 +1,55 @@
+/* Toda medida aqui é em em, então o tamanho da marca é definido só pelo
+   font-size que o consumidor passar. */
+.mark {
+  position: relative;
+  display: inline-block;
+  line-height: 1;
+  /* Espessura do contorno, sobrescrevível pelo consumidor. Em corpos pequenos
+     (nav, rodapé) 0.04em cai abaixo de meio pixel e o amarelo desaparece — a
+     marca vira um "SS" vermelho chapado. Ali se passa um valor maior. */
+  --ss-stroke: 0.04em;
+  /* Zero: o vão entre os dois "S" é controlado em .mirror, não aqui. O
+     letter-spacing entra depois de cada letra e o scaleX(-1) do segundo "S"
+     espelha esse espaço para o lado esquerdo, o que torna o valor daqui
+     diferente do vão que aparece na tela. */
+  letter-spacing: 0;
+  /* A tinta do glifo não preenche o box na vertical (cap height 0.72em de
+     1em, baseline a 0.884em do topo), sobrando mais espaço em cima que
+     embaixo. Compensa para a marca ficar oticamente centrada. */
+  transform: translateY(-0.024em);
+}
+
+/* Duas camadas empilhadas com o mesmo texto e a mesma métrica, então o
+   alinhamento é idêntico por construção: contorno amarelo atrás,
+   preenchimento vermelho na frente. */
+.yellow,
+.red {
+  display: block;
+  white-space: nowrap;
+}
+
+/* O traço cresce para os dois lados da borda do glifo; o vermelho por cima
+   cobre a metade de dentro, então o amarelo visível é metade do valor.
+   Proporcional ao peso: a haste do Orbitron 400 tem 0.082em. */
+.yellow {
+  color: transparent;
+  -webkit-text-stroke: var(--ss-stroke) var(--color-brand-yellow);
+}
+
+.red {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--color-brand-red);
+}
+
+/* O "S" tem 0.051em de espaço lateral em cada lado, então dois deles colados
+   deixariam 0.102em de vão. -0.062em fecha isso para 0.04em — exatamente a
+   largura das duas faixas amarelas (0.02em cada) se encontrando. Mais perto
+   que isso e o preenchimento vermelho de um "S" começa a cobrir o contorno do
+   outro, o que deixa as bordas desiguais. */
+.mirror {
+  display: inline-block;
+  margin-left: -0.062em;
+  transform: scaleX(-1);
+}

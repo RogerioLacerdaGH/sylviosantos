@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# sylviosantos-seg
 
-## Getting Started
+Site em Next.js 16 (App Router) com Tailwind CSS 4 e TypeScript.
 
-First, run the development server:
+## Desenvolvimento
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+A aplicação sobe em http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Scripts
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Script          | Descrição                          |
+| --------------- | ---------------------------------- |
+| `npm run dev`   | Servidor de desenvolvimento        |
+| `npm run build` | Build de produção                  |
+| `npm start`     | Serve `out/` como o GitHub Pages faz |
+| `npm run lint`  | ESLint                             |
+| `npm run audit` | Auditoria visual com Playwright    |
 
-## Learn More
+`python3 scripts/prep_imagens.py` regenera as imagens servidas
+(`public/images/web/`) a partir dos originais em `public/images/`.
 
-To learn more about Next.js, take a look at the following resources:
+## Publicação (GitHub Pages)
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+O site é 100% estático: `next.config.ts` usa `output: "export"`, e o build
+escreve uma pasta `out/` com um HTML por rota. O workflow
+`.github/workflows/pages.yml` faz isso a cada push na `main` e publica.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Falta fazer uma vez, na mão:
 
-## Deploy on Vercel
+1. Criar o repositório no GitHub e apontar o remoto:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+   ```bash
+   git remote add origin git@github.com:USUARIO/REPOSITORIO.git
+   git push -u origin main
+   ```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+2. No GitHub, em **Settings → Pages**, escolher **Source: GitHub Actions**.
+   (Não é "Deploy from a branch" — o workflow publica direto o artefato.)
+
+O endereço sai no resumo da execução, na aba Actions.
+
+### Sobre o endereço e o `basePath`
+
+Quem calcula o prefixo é o workflow, olhando o nome do repositório:
+
+| Repositório            | Endereço                          | Prefixo         |
+| ---------------------- | --------------------------------- | --------------- |
+| `usuario.github.io`    | `https://usuario.github.io/`      | vazio           |
+| `sylviosantos-seg`     | `.../sylviosantos-seg/`           | `/sylviosantos-seg` |
+| com `public/CNAME`     | raiz do domínio próprio           | vazio           |
+
+Para usar domínio próprio, crie `public/CNAME` com o domínio dentro (uma linha,
+sem `https://`) e aponte o DNS para o GitHub Pages. O workflow detecta o
+arquivo e publica na raiz.
+
+**Cuidado ao adicionar imagem nova:** caminho absoluto em `<img src>` não
+recebe o prefixo sozinho. Use o helper `asset()` de `app/lib/asset.ts` — é o
+que impede o site de subir sem nenhuma imagem quando ele mora num
+subdiretório.
+
+## Design
+
+`DESIGN.md` é a fonte da verdade visual: paleta, tipografia, forma, botões e as
+regras do hero em parallax. Os tokens vivem no bloco `@theme` de
+`app/globals.css`.

@@ -1,0 +1,71 @@
+name: Publicar no GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  # Permite republicar pela aba Actions sem precisar de um commit novo.
+  workflow_dispatch:
+
+# Só o token do próprio job escreve no Pages; nada aqui precisa de segredo.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Uma publicação por vez. `cancel-in-progress: false` porque derrubar um deploy
+# no meio deixa o site fora do ar até a próxima rodada.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # `npm ci` e não `npm install`: instala exatamente o que está no
+      # package-lock.json, então o que sobe é o que foi testado aqui.
+      - run: npm ci
+
+      # O endereço do site depende de onde o repositório mora, e o build precisa
+      # saber disso antes de gerar o HTML — é o prefixo que vai em cada <img>,
+      # em cada script e em cada folha de estilo.
+      #
+      #   repo `usuario.github.io`  → site na raiz          → prefixo vazio
+      #   qualquer outro nome       → /nome-do-repo         → prefixo com barra
+      #   domínio próprio (CNAME)   → raiz do domínio       → prefixo vazio
+      - name: Descobrir o basePath
+        id: base
+        run: |
+          repo="${{ github.event.repository.name }}"
+          if [[ "$repo" == *.github.io || -f public/CNAME ]]; then
+            echo "path=" >> "$GITHUB_OUTPUT"
+          else
+            echo "path=/$repo" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build estático
+        env:
+          NEXT_PUBLIC_BASE_PATH: ${{ steps.base.outputs.path }}
+        run: npm run build
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

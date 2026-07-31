@@ -1,0 +1,76 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  /* Mesmo noite do resto do sistema: a intro não é uma tela à parte, é o feed
+     antes de a imagem entrar. É sobre ele que o vermelho e o amarelo da marca
+     têm o contraste da referência. */
+  background: var(--color-noite);
+  /* Nunca captura cliques, nem durante a animação. */
+  pointer-events: none;
+  animation: intro-backdrop 2s ease-in-out forwards;
+}
+
+/* O fundo fica 100% opaco até 72% e só então revela a página. Antes ele fazia
+   fade in junto com a marca, o que mostrava o site por baixo e invertia a
+   leitura: o visitante via a página e a intro entrava em cima dela. */
+@keyframes intro-backdrop {
+  0%,
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+/* A escala vive aqui, não no overlay: escalar um elemento fixo inset-0 para
+   0.94 abria uma faixa de página nas quatro bordas. */
+.stage {
+  animation: intro-mark 2s ease-in-out forwards;
+}
+
+@keyframes intro-mark {
+  0% {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  22% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  72% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+/* Único papel deste seletor: dar escala à marca. O termo em vw a segura dentro
+   da viewport em telas estreitas — os dois "S" mais o vão e o traço ocupam
+   1.52em de largura, e 53vw é o maior corpo que ainda deixa margem. */
+.mark {
+  font-size: min(53vw, 44rem);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stage {
+    animation-name: intro-mark-fade;
+  }
+
+  @keyframes intro-mark-fade {
+    0% {
+      opacity: 0;
+    }
+    22%,
+    100% {
+      opacity: 1;
+    }
+  }
+}

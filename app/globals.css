@@ -1,26 +1,234 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ---------------------------------------------------------------------------
+   Design system — ver DESIGN.md. Toda cor, raio, sombra e escala tipográfica
+   do projeto nasce daqui. Não use valor cru em componente: se faltar token,
+   adicione aqui primeiro.
+
+   O sistema é um feed de CFTV: fundo quase-preto, tipografia condensada em
+   caixa alta, monoespaçada para telemetria e um único vermelho de alerta.
+   --------------------------------------------------------------------------- */
+@theme {
+  /* Superfícies — do mais fundo para o mais próximo */
+  --color-noite: #070a0f;
+  --color-azul: #0e1724;
+  --color-aco: #16233a;
+
+  /* Traço e grade — bordas nascem daqui, nunca de branco com alfa cru */
+  --color-grade: #1d2b40;
+  --color-grade-forte: #2c405c;
+
+  /* Texto */
+  --color-branco: #edf2f7;
+  --color-nevoa: #9aa9bc;
+  /* Não escureça: em cima de `azul` este é o tom mais baixo que ainda passa
+     dos 4.5:1 exigidos para texto pequeno, e ele carrega justamente os
+     rótulos de 11px do rodapé. */
+  --color-fumaca: #78899f;
+
+  /* Alerta — o vermelho é do sistema, não da marca. Único acento de ação. */
+  --color-s2: #e11d2e;
+  --color-s2-quente: #f22c3d;
+  --color-ambar: #f5b301;
+
+  /* Marca — exclusivo do monograma SS, nunca como cor de UI */
+  --color-brand-red: #eb001b;
+  --color-brand-yellow: #f79e1b;
+
+  /* Verde do WhatsApp. Mesma regra das cores de marca: vive só dentro do
+     glifo, para o ícone ser reconhecido de relance. Não é cor de UI, não vira
+     fundo de botão e não entra em texto. */
+  --color-zap: #25d366;
+
+  /* Tipografia: três famílias com papéis fechados.
+     display = título, sans = leitura, mono = telemetria. */
+  --font-display: var(--font-saira), "Arial Narrow", sans-serif;
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-mono: var(--font-tech), ui-monospace, monospace;
+
+  /* Escala tipográfica — line-height, tracking e peso viajam com o tamanho */
+  --text-hero: clamp(2.6rem, 7.4vw, 5.4rem);
+  --text-hero--line-height: 0.94;
+  --text-hero--letter-spacing: -0.01em;
+  --text-hero--font-weight: 800;
+
+  --text-section: clamp(1.6rem, 3.4vw, 2.6rem);
+  --text-section--line-height: 1.02;
+  --text-section--font-weight: 800;
+
+  --text-card: 1.25rem;
+  --text-card--line-height: 1.12;
+  --text-card--font-weight: 600;
+
+  --text-lead: clamp(1rem, 1.6vw, 1.14rem);
+  --text-lead--line-height: 1.6;
+  --text-lead--font-weight: 400;
+
+  --text-body: 1rem;
+  --text-body--line-height: 1.6;
+  --text-body--font-weight: 400;
+
+  --text-mini: 0.875rem;
+  --text-mini--line-height: 1.55;
+  --text-mini--font-weight: 400;
+
+  /* Telemetria: só em mono, sempre em caixa alta, sempre com tracking aberto.
+
+     Os 12px de HUD que a referência usa são de monitor de vigilância visto de
+     perto — nesta página eles viram navegação, telefone e rótulo de spec, para
+     um público que em boa parte tem mais de cinquenta anos. Por isso o degrau
+     de tamanho: legibilidade vence fidelidade ao clichê. */
+  --text-hud: 1.25rem;
+  --text-hud--line-height: 1.2;
+  --text-hud--letter-spacing: 0.08em;
+
+  /* O eyebrow leva tracking de 0.22em, que é o que mais atrapalha leitura em
+     corpo pequeno: 14px aqui equivale, na prática, aos 12px de um texto
+     normal. */
+  --text-eyebrow: 0.875rem;
+  --text-eyebrow--line-height: 1.2;
+  --text-eyebrow--letter-spacing: 0.22em;
+
+  --text-fine: 1rem;
+  --text-fine--line-height: 1.4;
+  --text-fine--letter-spacing: 0.06em;
+
+  /* Raios — equipamento de segurança não tem canto redondo. 2px é o único
+     raio de superfície do sistema; círculo perfeito só em ponto de estado. */
+  --radius-lamina: 2px;
+
+  /* Altura da barra do topo. É token porque duas peças dependem dela: a
+     própria nav, que é fixa, e a moldura do hero, que precisa começar abaixo
+     do vidro da barra para as cantoneiras não sumirem atrás dele. */
+  --spacing-nav: 5.25rem;
+
+  /* Elevação sobre fundo escuro: sombra não aparece: quem separa plano é o
+     brilho e a borda. `lift` é para painel, `glow-*` para estado ativo. */
+  --shadow-lift: 0 18px 40px 0 rgb(0 0 0 / 0.55);
+  --shadow-glow-s2: 0 0 0 1px rgb(225 29 46 / 0.5), 0 12px 40px -8px rgb(225 29 46 / 0.45);
+  --shadow-glow-ambar: 0 0 0 1px rgb(245 179 1 / 0.45), 0 12px 40px -8px rgb(245 179 1 / 0.35);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+@layer base {
+  /* A nav é sticky no topo: sem isso, clicar num link do menu para a seção
+     embaixo dela e o título fica coberto. */
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    background: var(--color-noite);
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background: var(--color-noite);
+    color: var(--color-branco);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: 1.6;
+  }
+
+  /* Caixa alta condensada é regra de display, não decisão por componente. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    line-height: 1.02;
+  }
+
+  ::selection {
+    background: var(--color-s2);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ambar);
+    outline-offset: 3px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ---------------------------------------------------------------------------
+   Movimento. Regras da casa:
+   - decoração e entrada sempre dentro de prefers-reduced-motion: no-preference;
+   - hover fica com as variantes do Tailwind, que já se limitam a ponteiro fino
+     (@media (hover: hover)) e portanto não disparam no toque.
+   --------------------------------------------------------------------------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Ponto de gravação: pisca duro, sem fade — LED, não respiração. */
+@keyframes pisca {
+  0%,
+  45% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0.15;
+  }
+}
+
+@utility rec-dot {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: pisca 1.4s steps(1, end) infinite;
+  }
+}
+
+/* Sublinhado que cresce da esquerda. Só declara o estado de repouso e a
+   transição: quem dispara é `hover:[background-size:100%_1px]` ou a mesma
+   coisa em `group-hover:`, o que permite o card inteiro acionar o título. */
+@utility underline-grow {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 0 1px;
+  transition: background-size 300ms ease;
+}
+
+/* Varredura de linhas de vídeo. Sobre qualquer superfície: o `overlay` deixa
+   o preto passar e só clareia o que já tem luz. */
+@utility scanline {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgb(255 255 255 / 0.045) 0 1px,
+    transparent 1px 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* Entrada acionada por scroll. Gated em @supports porque animation-timeline
+   ainda não é universal — sem suporte, o elemento simplesmente já está
+   visível, que é o estado correto. */
+@utility reveal {
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+
+/* Entrada no carregamento, atrasada para acontecer conforme a intro sai de
+   cena (ela ocupa a tela até 2s). */
+@utility enter {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: rise 700ms 1.5s ease-out both;
+  }
 }

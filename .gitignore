@@ -13,6 +13,9 @@
 # testing
 /coverage
 
+# auditoria visual (prints do Playwright — gerados por `npm run audit`)
+/audit/
+
 # next.js
 /.next/
 /out/
