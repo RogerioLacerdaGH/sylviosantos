@@ -90,11 +90,8 @@ export default function Hero() {
             É COM <em className="not-italic text-s2">SYLVIO SANTOS</em>
           </h1>
           <p className="enter mt-5 max-w-[44ch] text-lead text-nevoa [animation-delay:1.74s]">
-            Câmera, alarme, cerca elétrica e tudo que você precisar para sua proteção —
-            com a imagem no seu celular e garantia profissional.
-          </p>
-          <p className="enter mt-5 max-w-[44ch] text-lead text-nevoa [animation-delay:1.74s]">
-            com a imagem no seu celular e garantia profissional.
+            Câmera, alarme, cerca elétrica e tudo que você precisar para sua
+            proteção — com a imagem no seu celular e garantia profissional.
           </p>
           <div className="enter mt-9 flex flex-wrap gap-4 [animation-delay:1.86s]">
             <Button href={WHATSAPP_URL} {...external}>

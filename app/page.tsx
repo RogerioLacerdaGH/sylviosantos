@@ -39,10 +39,15 @@ export default function Home() {
                 janela fica fora da vista.
               </p>
               <ul className="mt-10 divide-y divide-grade border-t border-grade">
+                {/* Grade e não flex: em tela estreita título e descrição não
+                    cabem lado a lado, e em flex os dois quebravam em duas
+                    linhas cada um, intercalados. Aqui a descrição desce para a
+                    linha de baixo, alinhada com o título; a partir de `sm` ela
+                    volta para a direita, na mesma linha. */}
                 {etapas.map((etapa, i) => (
                   <li
                     key={etapa.title}
-                    className="flex items-baseline gap-5 py-4"
+                    className="grid grid-cols-[2.25rem_1fr] items-baseline gap-x-4 gap-y-1.5 py-4 sm:grid-cols-[2.25rem_auto_1fr] sm:gap-x-5"
                   >
                     <span className="font-mono text-hud text-s2">
                       {String(i + 1).padStart(2, "0")}
@@ -50,7 +55,7 @@ export default function Home() {
                     <span className="font-display text-[1.05rem] font-semibold uppercase tracking-[0.02em]">
                       {etapa.title}
                     </span>
-                    <span className="ml-auto text-right text-mini text-fumaca">
+                    <span className="col-start-2 text-mini text-fumaca sm:col-start-3 sm:text-right">
                       {etapa.copy}
                     </span>
                   </li>
@@ -197,31 +202,23 @@ export default function Home() {
                   ))}
                 </dl>
 
-                <div className="mt-10 flex gap-x-16 gap-y-6">
-                  <div>
-                    <p className="font-mono text-fine uppercase text-fumaca">
-                      Atendimento
-                    </p>
-                    <p className="mt-2 font-display text-[1.15rem] font-semibold uppercase">
-                      Caruaru e região
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-fine uppercase text-fumaca">
-                      Serviços
-                    </p>
-                    <p className="mt-2 font-display text-[1.15rem] font-semibold uppercase">
-                      Venda e instalação
-                    </p>
-                  </div>
-                  <div>
-                    <p className="font-mono text-fine uppercase text-fumaca">
-                      Marca
-                    </p>
-                    <p className="mt-2 font-display text-[1.15rem] font-semibold uppercase">
-                      Toda linha Intelbras, com garantia de 1 ano.
-                    </p>
-                  </div>
+                {/* `flex-wrap` é obrigatório aqui: sem ele os três blocos
+                    ficam numa linha só e o terceiro empurra o documento para
+                    além da tela — o site inteiro passa a rolar de lado no
+                    celular, e isso não aparece no print, só na barra de
+                    rolagem. O `max-w` em cada valor é o que segura a medida
+                    de leitura quando o texto é uma frase, não um rótulo. */}
+                <div className="mt-10 flex flex-wrap gap-x-12 gap-y-8">
+                  {marcadores.map((marcador) => (
+                    <div key={marcador.rotulo} className="max-w-[26ch]">
+                      <p className="font-mono text-fine uppercase text-fumaca">
+                        {marcador.rotulo}
+                      </p>
+                      <p className="mt-2 font-display text-[1.15rem] font-semibold uppercase">
+                        {marcador.valor}
+                      </p>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -239,8 +236,14 @@ export default function Home() {
               <h2 className="mt-7 max-w-[20ch] text-section">
                 Diga o que precisa proteger. A gente vai até o local.
               </h2>
+              {/* O ponto separador só existe quando as duas informações
+                  dividem a linha: quebrando, ele ficava pendurado no fim. */}
               <p className="mt-6 font-mono text-hud uppercase text-nevoa">
-                WhatsApp {WHATSAPP_DISPLAY} · Caruaru e região
+                WhatsApp {WHATSAPP_DISPLAY}
+                <span aria-hidden="true" className="hidden sm:inline">
+                  {" · "}
+                </span>
+                <span className="block sm:inline">Caruaru e região</span>
               </p>
             </div>
             <div className="flex flex-wrap gap-4">
@@ -258,6 +261,12 @@ export default function Home() {
     </>
   );
 }
+
+const marcadores = [
+  { rotulo: "Atendimento", valor: "Caruaru e região" },
+  { rotulo: "Serviços", valor: "Venda e instalação" },
+  { rotulo: "Marca", valor: "Toda linha Intelbras, com garantia de 1 ano." },
+];
 
 const etapas = [
   { title: "Visita ao local", copy: "Antes de qualquer orçamento" },

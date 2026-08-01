@@ -216,6 +216,7 @@ async function main() {
       });
       await page.goto(BASE, { waitUntil: "load" });
       await settle(page);
+      await conferirTransbordo(page, vp.name);
       await shoot(page, `pagina-${vp.name}`, vp.note, "Página inteira", {
         fullPage: true,
       });
@@ -291,6 +292,50 @@ async function main() {
     await browser.close();
     server.close();
   }
+}
+
+/**
+ * Acusa rolagem horizontal e aponta quem a causou.
+ *
+ * É o defeito de mobile que o print não mostra: a página fica mais larga que a
+ * tela, o navegador só oferece uma barra de rolagem lateral, e nos screenshots
+ * tudo parece normal. Já aconteceu duas vezes aqui — a última foi uma linha de
+ * três blocos que perdeu o `flex-wrap` e empurrou o documento 60px para fora.
+ *
+ * Um ancestral que corta (`overflow` diferente de `visible`) tira o elemento
+ * da lista: ele é largo, mas não empurra nada — é o caso das camadas do hero,
+ * que são 112% da tela de propósito.
+ */
+async function conferirTransbordo(page, nome) {
+  const largura = await page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const culpados = [];
+    for (const el of document.querySelectorAll("body *")) {
+      const r = el.getBoundingClientRect();
+      if (r.width === 0 || r.right <= vw + 1) continue;
+      let cortado = false;
+      for (let p = el.parentElement; p; p = p.parentElement) {
+        if (getComputedStyle(p).overflowX !== "visible") {
+          cortado = true;
+          break;
+        }
+      }
+      if (cortado) continue;
+      const classe = String(el.className).slice(0, 70);
+      culpados.push(`${el.tagName.toLowerCase()}.${classe} → sai em ${Math.round(r.right)}px`);
+    }
+    return { scroll: document.documentElement.scrollWidth, vw, culpados };
+  });
+
+  if (largura.scroll <= largura.vw + 1) return;
+
+  console.warn(
+    `  ! ${nome}: a página rola de lado (${largura.scroll}px numa tela de ${largura.vw}px)`,
+  );
+  for (const culpado of largura.culpados.slice(0, 6)) {
+    console.warn(`      ${culpado}`);
+  }
+  process.exitCode = 1;
 }
 
 async function fontsReady(page) {

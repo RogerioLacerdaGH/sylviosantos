@@ -4,7 +4,14 @@ import { WHATSAPP_URL, WHATSAPP_DISPLAY, external } from "../lib/contact";
 
 /* Rodapé: painel azul-noite sobre o fundo noite, grade de 4 colunas com
    cabeçalho em telemetria, divisor de 1px e linha final com a placa de
-   localidade e os atalhos de rede. */
+   localidade e os atalhos de rede.
+
+   No celular só sobra a coluna de contato. As outras três são atalhos para
+   seções que a pessoa acabou de rolar por inteiro — em tela estreita elas
+   viram uma lista de doze itens empilhados que só afasta o WhatsApp do dedo.
+   Quem chega ao fim do site no celular quer falar com alguém, não navegar de
+   novo. A partir de `sm`, onde as colunas ficam lado a lado e não custam
+   altura, elas voltam. */
 const columns = [
   {
     header: "Serviços",
@@ -35,6 +42,8 @@ const columns = [
   },
   {
     header: "Precisa de ajuda?",
+    /* A única que sobrevive em tela estreita. */
+    essencial: true,
     links: [
       {
         label: `WhatsApp ${WHATSAPP_DISPLAY}`,
@@ -59,7 +68,10 @@ export default function Footer() {
 
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {columns.map((column) => (
-            <div key={column.header}>
+            <div
+              key={column.header}
+              className={"essencial" in column ? "" : "hidden sm:block"}
+            >
               <h3 className="font-mono text-hud uppercase text-fumaca">
                 {column.header}
               </h3>

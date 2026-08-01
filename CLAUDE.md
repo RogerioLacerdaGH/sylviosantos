@@ -42,6 +42,10 @@ Auditar `out/` servido como arquivo é o que mais se aproxima do site publicado.
 - **Seções fora da viewport aparecem vazias em `fullPage`.** É o `reveal`
   (`animation-timeline: view()`), que fica no estado inicial. Julgue seção por
   seção nos prints de `secao-*`.
+- **A auditoria falha (exit 1) se a página rolar de lado** em qualquer
+  breakpoint, e imprime quem transbordou. Esse defeito não aparece em print
+  nenhum — o navegador só oferece uma barra de rolagem —, e já apareceu duas
+  vezes aqui. Se acusar, conserte o elemento apontado; não relaxe a checagem.
 
 ## Dependências de sistema (uma vez por máquina)
 

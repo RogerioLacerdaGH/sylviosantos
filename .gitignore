@@ -42,3 +42,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# sondas descartáveis (scripts de investigação pontual, não fazem parte do site)
+*.tmp.mjs

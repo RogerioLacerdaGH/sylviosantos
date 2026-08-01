@@ -294,7 +294,31 @@ onde se apoiar.
 
 ---
 
-## 9. Imagens
+## 9. Celular
+
+O celular é a maioria das visitas, e o layout de coluna única não é o de
+desktop empilhado — algumas peças precisam sair.
+
+- **Linha de blocos sempre com `flex-wrap`.** Sem ele o último bloco empurra o
+  documento para fora da tela, e o site inteiro passa a rolar de lado. A
+  auditoria falha quando isso acontece (ver `CLAUDE.md`), porque em print o
+  defeito é invisível.
+- **Par título/descrição não cabe lado a lado.** Em tela estreita a descrição
+  desce para a linha de baixo, alinhada à esquerda; a partir de `sm` ela volta
+  para a direita. Grade resolve isso com uma classe; `flex` + `ml-auto` não.
+- **O rodapé perde as colunas de navegação.** Sobram o contato e a linha de
+  informações. As outras três são atalhos para seções que a pessoa acabou de
+  rolar por inteiro — empilhadas, viram doze itens que só afastam o WhatsApp do
+  dedo. Quem chega ao fim do site no celular quer falar com alguém.
+- **Objeto de cena não fica em cima de texto.** As camadas do hero têm posição
+  própria em retrato: o sensor desce para a faixa vazia ao lado dos botões, e a
+  cerca alarga para não virar uma tira no rodapé.
+- **Tracking cede antes do corpo.** Quando uma linha em monoespaçada não cabe,
+  reduza o `letter-spacing` — encolher a fonte contraria §2.
+
+---
+
+## 10. Imagens
 
 Duas pastas, papéis distintos:
 
@@ -317,7 +341,7 @@ controle do enquadramento.
 
 ---
 
-## 10. O que não fazer
+## 11. O que não fazer
 
 - Branco puro como fundo ou como texto.
 - Raio entre 3px e 999px. Ou é lâmina, ou é círculo de estado.
