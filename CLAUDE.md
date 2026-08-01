@@ -61,8 +61,14 @@ acompanhar: `npx playwright install chromium`.
 
 # Publicação
 
-Site estático no GitHub Pages, via `.github/workflows/pages.yml` a cada push na
-`main`. Detalhes e o passo manual que falta estão no `README.md`.
+Site estático no GitHub Pages em modo **Deploy from a branch**: a cada push na
+`main`, `.github/workflows/pages.yml` constrói e empurra o `out/` para a raiz
+da branch `gh-pages`, sobrescrevendo-a por inteiro.
+
+`gh-pages` é artefato de build. Não faça commit nela, não a use como base de
+nada: se ela contiver código-fonte em vez do site, o Pages passa a mostrar o
+`README.md`. E o `.nojekyll` na raiz dela não é opcional — sem ele o Jekyll
+descarta a pasta `_next/` e o site sobe sem CSS nem JavaScript.
 
 O que mais quebra aqui: **caminho absoluto de imagem**. O `basePath` do Next
 não alcança o `src` de uma `<img>` escrita à mão, e é isso que as camadas do
