@@ -9,7 +9,7 @@ Prepara as fotos de banco (Unsplash, licença livre para uso comercial).
   trás do furo, então a imagem da tela é HTML de verdade.
   Rode depois do prep_imagens.py, uma vez: a limpeza do kit de câmeras parte
   da derivada que ele gera.
-- instalador: (id 1676630656246-3047520adfdf). Só reduz.
+- instalador: imagem feita no Gemini pelo Rogério (não é foto do Unsplash). Só reduz.
 """
 from pathlib import Path
 
