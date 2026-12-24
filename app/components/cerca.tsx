@@ -1,4 +1,5 @@
-import styles from "./hero.module.css";
+import { asset } from "../lib/asset";
+import styles from "./cerca.module.css";
 
 /* A cerca elétrica do topo, desenhada em cima do muro da foto.
 
@@ -39,41 +40,55 @@ const fio = (lance: Lance, h: number) => {
 function Pecas() {
   return (
       <defs>
+        {/* Alumínio fosco. A luz da casa vem de baixo e é quente; o céu só
+            esfria a ponta. */}
         <linearGradient id="haste" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#5d6b7d" />
-          <stop offset="0.3" stopColor="#f2f6fa" />
-          <stop offset="0.55" stopColor="#a9b6c5" />
-          <stop offset="1" stopColor="#3c4756" />
+          <stop offset="0" stopColor="#3a3632" />
+          <stop offset="0.35" stopColor="#a89c8c" />
+          <stop offset="0.6" stopColor="#6e655b" />
+          <stop offset="1" stopColor="#2a2826" />
+        </linearGradient>
+        <linearGradient id="calor" x1="0" x2="0" y1="1" y2="0">
+          <stop offset="0" stopColor="#d9a766" stopOpacity="0.5" />
+          <stop offset="0.55" stopColor="#d9a766" stopOpacity="0" />
         </linearGradient>
         <linearGradient id="isolador" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#6a7482" />
-          <stop offset="0.35" stopColor="#1a2028" />
-          <stop offset="1" stopColor="#05070a" />
+          <stop offset="0" stopColor="#5a5048" />
+          <stop offset="0.4" stopColor="#1c1a19" />
+          <stop offset="1" stopColor="#0c0b0b" />
         </linearGradient>
-        <g id="peca-isolador">
-          <rect x="-11" y="-3" width="22" height="6" rx="2" fill="url(#isolador)" />
-          <rect x="-9" y="-6" width="4" height="12" rx="2" fill="url(#isolador)" />
-          <rect x="-2" y="-7" width="4" height="14" rx="2" fill="url(#isolador)" />
-          <rect x="5" y="-6" width="4" height="12" rx="2" fill="url(#isolador)" />
+        <linearGradient id="chapa" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#d9a21b" />
+          <stop offset="1" stopColor="#b98212" />
+        </linearGradient>
+        <g id="peca-isolador" fill="url(#isolador)">
+          <rect x="-7.5" y="-2" width="15" height="4" rx="1.5" />
+          <rect x="-6.5" y="-4.4" width="2.8" height="8.8" rx="1.4" />
+          <rect x="-1.4" y="-5" width="2.8" height="10" rx="1.4" />
+          <rect x="3.7" y="-4.4" width="2.8" height="8.8" rx="1.4" />
         </g>
         <g id="peca-poste">
-          {/* sapata parafusada no muro */}
-          <path d="M-13 0h26v-5h-26z" fill="#1a222d" />
-          <path d="M-13 -5h26v-3h-26z" fill="#8896a7" />
-          <circle cx="-8.5" cy="-6.5" r="1.6" fill="#2a3340" />
-          <circle cx="8.5" cy="-6.5" r="1.6" fill="#2a3340" />
-          <rect x="-4" y={-ALTURA} width="8" height={ALTURA - 8} fill="url(#haste)" />
-          <rect x="-5.5" y={-ALTURA - 4} width="11" height="5" rx="1.5" fill="#d5dee8" />
+          <path d="M-10 0h20v-4h-20z" fill="#2b2926" />
+          <path d="M-10 -4h20v-2h-20z" fill="#8c8172" />
+          <rect x="-3" y={-ALTURA} width="6" height={ALTURA - 6} fill="url(#haste)" />
+          <rect x="-3" y={-ALTURA} width="6" height={ALTURA - 6} fill="url(#calor)" />
+          <rect x="-4" y={-ALTURA - 3} width="8" height="4" rx="1" fill="#8c8172" />
+        </g>
+        {/* No topo a placa é pequena: só o raio, que se lê de longe. */}
+        <g id="peca-aviso">
+          <rect x="-39" y="-23" width="78" height="46" rx="2" fill="#17130e" />
+          <rect x="-37" y="-21" width="74" height="42" rx="1" fill="url(#chapa)" />
+          <path d="M0 -17 19 15h-38z" fill="#17130e" />
+          <path d="m3 -8-7 12h5l-3 9 9-12h-6l4-9z" fill="#d9a21b" />
         </g>
         <g id="peca-placa">
-          <path d="M-46 -34v-12M46 -34v-12" stroke="#c4ced9" strokeWidth="2" />
-          <rect x="-60" y="-36" width="120" height="70" rx="4" fill="#0a0d12" />
-          <rect x="-57" y="-33" width="114" height="64" rx="2" fill="#ffc400" />
-          <path d="M-32 -20 -13 14h-38z" fill="#0a0d12" strokeLinejoin="round" stroke="#0a0d12" strokeWidth="4" />
-          <path d="m-30 -14-7 13h5l-3 12 10-15h-6l5-10z" fill="#ffc400" />
-          <text x="-6" y="-13" className={styles.placaMenor}>PERIGO</text>
-          <text x="-6" y="5" className={styles.placa}>CERCA</text>
-          <text x="-6" y="22" className={styles.placa}>ELÉTRICA</text>
+          <rect x="-62" y="-36" width="124" height="72" rx="3" fill="#17130e" />
+          <rect x="-59.5" y="-33.5" width="119" height="67" rx="1.5" fill="url(#chapa)" />
+          <path d="M-35 -19 -16 14h-38z" fill="#17130e" />
+          <path d="m-32 -10-7 12h5l-3 9 9-12h-6l4-9z" fill="#d9a21b" />
+          <text x="-9" y="-12" className={styles.placaMenor}>PERIGO</text>
+          <text x="-9" y="7" className={styles.placa}>CERCA</text>
+          <text x="-9" y="25" className={styles.placa}>ELÉTRICA</text>
         </g>
       </defs>
   );
@@ -83,7 +98,7 @@ function Trecho({ lance, atraso = 0 }: { lance: Lance; atraso?: number }) {
   return (
     <g>
       {FIOS.map((h) => (
-        <path key={h} d={fio(lance, h)} fill="none" stroke="#c9d5e2" strokeWidth="2.2" />
+        <path key={h} d={fio(lance, h)} fill="none" stroke="#9c9184" strokeWidth="1.4" />
       ))}
       {FIOS.map((h, i) => (
         <g
@@ -93,8 +108,8 @@ function Trecho({ lance, atraso = 0 }: { lance: Lance; atraso?: number }) {
           fill="none"
           strokeLinecap="round"
         >
-          <path d={fio(lance, h)} pathLength={100} stroke="#4cc3ff" strokeOpacity="0.28" strokeWidth="13" />
-          <path d={fio(lance, h)} pathLength={100} stroke="#e8f8ff" strokeWidth="3.4" />
+          <path d={fio(lance, h)} pathLength={100} stroke="#ffc77a" strokeOpacity="0.18" strokeWidth="8" />
+          <path d={fio(lance, h)} pathLength={100} stroke="#fff3dc" strokeWidth="2.2" />
         </g>
       ))}
       {postes(lance).map((x) => (
@@ -116,47 +131,51 @@ export default function Cerca() {
       {LANCES.map((lance, l) => (
         <Trecho key={lance.x0} lance={lance} atraso={l * 0.9} />
       ))}
-      <use href="#peca-placa" x="267" y="272" />
-      <use href="#peca-placa" x="1007" y="209" />
+      <use href="#peca-aviso" x="404" y="271" />
     </svg>
   );
 }
 
-const CLOSE: Lance = { x0: -60, x1: 520, y: 176, vaos: 4 };
+/* A faixa da seção da cerca: 1440x380, com o muro em 262. A cerca é a mesma do
+   topo, 1,75 vez maior, e a placa cai no meio para sobreviver ao corte do
+   celular. */
+const FAIXA: Lance = { x0: -60, x1: 883, y: 0, vaos: 5 };
 
-/** Close da cerca em cima do muro. `faisca` acende o choque no fio do meio. */
+/** `faisca` muda a cada toque e acende um choque novo no fio. */
 export function CercaPerto({ faisca }: { faisca: number }) {
   return (
-    <svg viewBox="0 0 460 260" role="img" aria-label="Cerca elétrica em cima do muro, com placa de aviso" className="block size-full" preserveAspectRatio="xMidYMax slice">
+    <svg viewBox="0 0 1440 380" role="img" aria-label="Cerca elétrica em cima do muro, com placa de aviso" className="block size-full" preserveAspectRatio="xMidYMax slice">
       <defs>
-        <linearGradient id="reboco" x1="0" x2="0" y1="0" y2="1">
-          <stop offset="0" stopColor="#4a5a75" />
-          <stop offset="1" stopColor="#1b2740" />
+        <linearGradient id="ceu" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" stopColor="#0e1724" />
+          <stop offset="0.6" stopColor="#152540" />
+          <stop offset="1" stopColor="#2c3040" />
         </linearGradient>
         <radialGradient id="clarao">
-          <stop offset="0" stopColor="#dff6ff" />
-          <stop offset="0.25" stopColor="#6fd0ff" stopOpacity="0.7" />
-          <stop offset="1" stopColor="#4cc3ff" stopOpacity="0" />
+          <stop offset="0" stopColor="#f4fbff" />
+          <stop offset="0.18" stopColor="#bfe3ff" stopOpacity="0.65" />
+          <stop offset="1" stopColor="#bfe3ff" stopOpacity="0" />
         </radialGradient>
       </defs>
-      <rect y="184" width="460" height="76" fill="url(#reboco)" />
-      <rect y="174" width="460" height="12" fill="#8796ad" />
-      <rect y="186" width="460" height="5" fill="#0a1222" opacity="0.45" />
-      <Trecho lance={CLOSE} />
-      <use href="#peca-placa" x="158" y="124" />
-      {faisca > 0 && (
-        <g key={faisca} className={styles.faisca} transform="translate(302 118)">
-          <circle r="62" fill="url(#clarao)" />
-          <path
-            d="M0 0-14-26-6-24-16-52M0 0 20-20 14-28 38-46M0 0 26 10 24 20 50 26M0 0-22 14-18 22-44 34M0 0 4 28 12 30 6 52"
-            fill="none"
-            stroke="#f3fcff"
-            strokeWidth="2.6"
-            strokeLinejoin="round"
-            strokeLinecap="round"
-          />
-        </g>
-      )}
+      <rect width="1440" height="380" fill="url(#ceu)" />
+      <image href={asset("/images/web/muro.webp")} x="0" y="250" width="1440" height="150" preserveAspectRatio="none" />
+      <g transform="translate(0 256) scale(1.75)">
+        <Trecho lance={FAIXA} />
+        <use href="#peca-placa" x="411" y="-54" />
+        {faisca > 0 && (
+          <g key={faisca} className={styles.faisca} transform="translate(537 -64)">
+            <circle r="70" fill="url(#clarao)" />
+            <path
+              d="M0 0-9-15-5-14-13-34M0 0 13-12 9-17 25-29M0 0 17 5 15 11 33 15M0 0-15 8-12 13-30 20M0 0 3 17 8 18 4 34"
+              fill="none"
+              stroke="#f4fbff"
+              strokeWidth="1.3"
+              strokeLinejoin="round"
+              strokeLinecap="round"
+            />
+          </g>
+        )}
+      </g>
     </svg>
   );
 }

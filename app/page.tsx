@@ -1,7 +1,6 @@
 import Button from "./components/button";
-import { DemoAlarme, DemoCameras, DemoCerca, DemoPortao } from "./components/demos";
 import Hero from "./components/hero";
-import Servico from "./components/servico";
+import { Alarme, Cameras, CercaEletrica, Portao } from "./components/servicos";
 import Zap from "./components/zap";
 import { asset } from "./lib/asset";
 import { whatsapp, WHATSAPP_DISPLAY, external } from "./lib/contact";
@@ -15,68 +14,15 @@ export default function Home() {
     <>
       <Hero />
 
-      <Servico
-        id="cameras"
-        tom="aco"
-        titulo="Veja sua casa pelo celular"
-        texto="As câmeras gravam e você acompanha as imagens de onde estiver. Toque numa câmera para ver."
-        botao="Quero câmeras"
-        mensagem="Olá! Vi o site e quero um orçamento de câmeras para o meu imóvel."
-        rente
-        produto={{
-          src: asset("/images/web/kit_cameras_drv.webp"),
-          alt: "Kit Intelbras com quatro câmeras e gravador",
-          largura: 806,
-          altura: 373,
-        }}
-      >
-        <DemoCameras />
-      </Servico>
-
-      <Servico
-        id="alarme"
-        tom="noite"
-        titulo="Abriu a porta, a sirene toca"
-        texto="Sensores na porta e dentro de casa avisam na hora. Você liga e desliga pelo controle."
-        botao="Quero alarme"
-        mensagem="Olá! Vi o site e quero um orçamento de alarme para o meu imóvel."
-        invertido
-      >
-        <DemoAlarme />
-      </Servico>
-
-      <Servico
-        id="cerca"
-        tom="azul"
-        titulo="Quem tenta pular leva choque"
-        texto="Hastes, fios e a central que liga a cerca, instalados no seu muro."
-        botao="Quero cerca elétrica"
-        mensagem="Olá! Vi o site e quero um orçamento de cerca elétrica para o meu muro."
-      >
-        <DemoCerca />
-      </Servico>
-
-      <Servico
-        id="portao"
-        tom="aco"
-        titulo="Abra o portão sem sair do carro"
-        texto="Motor para portão de correr ou basculante, com controle remoto."
-        botao="Quero motor de portão"
-        mensagem="Olá! Vi o site e quero um orçamento de motor para o meu portão."
-        invertido
-        produto={{
-          src: asset("/images/web/kit_motor.webp"),
-          alt: "Motor de portão, placa eletrônica, dois controles e cremalheiras",
-          largura: 634,
-          altura: 633,
-        }}
-      >
-        <DemoPortao />
-      </Servico>
+      <Cameras />
+      <Alarme />
+      <CercaEletrica />
+      <Portao />
 
       {/* ---------- Como funciona ---------- */}
-      <section id="como-funciona" className="bg-noite">
-        <div className="mx-auto grid max-w-[1440px] lg:grid-cols-2">
+      <section id="como-funciona" className="bg-azul py-16 lg:py-24">
+        <div className="mx-auto max-w-[1440px] px-5 md:px-10">
+          <h2 className="text-section text-balance">A gente vai até aí, vende e instala</h2>
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={asset("/images/web/instalador.webp")}
@@ -84,37 +30,26 @@ export default function Home() {
             width={1500}
             height={1014}
             loading="lazy"
-            className="h-full max-h-[26rem] w-full object-cover object-[12%_40%] lg:max-h-none"
+            className="mt-9 aspect-3/2 w-full object-cover object-[50%_32%] lg:mt-12 lg:aspect-21/9"
           />
-          <div className="px-5 py-16 md:px-10 lg:py-24 lg:pl-16">
-            <h2 className="text-section text-balance">
-              A gente vai até aí, vende e instala
-            </h2>
-            <ol className="mt-10 grid gap-7">
-              {etapas.map((etapa, i) => (
-                <li key={etapa.titulo} className="grid grid-cols-[3.4rem_1fr] items-start gap-4">
-                  <span
-                    aria-hidden="true"
-                    className={`grid size-14 place-items-center rounded-lamina font-display text-[2rem] leading-none font-extrabold ${etapa.cor}`}
-                  >
-                    {i + 1}
-                  </span>
-                  <div>
-                    <h3 className="text-card">{etapa.titulo}</h3>
-                    <p className="mt-1 text-lead text-nevoa">{etapa.texto}</p>
-                  </div>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-10 border-t border-grade-forte pt-7 text-lead">
-              Toda a linha Intelbras, com garantia de 1 ano.
-            </p>
+          <ol className="mt-10 grid gap-9 lg:mt-12 lg:grid-cols-3 lg:gap-12">
+            {etapas.map((etapa, i) => (
+              <li key={etapa.titulo}>
+                <h3 className="text-[2.1rem] leading-none">
+                  {i + 1}. {etapa.titulo}
+                </h3>
+                <p className="mt-3 max-w-[30ch] text-lead text-branco/80">{etapa.texto}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-12 flex flex-col gap-6 border-t border-grade-forte pt-8 lg:flex-row lg:items-center lg:justify-between">
+            <p className="text-lead">Toda a linha Intelbras, com garantia de 1 ano.</p>
             <Button
               href={whatsapp(
                 "Olá! Vi o site e preciso de manutenção no meu equipamento de segurança.",
               )}
               variant="outline"
-              className="mt-6 w-full sm:w-auto"
+              className="w-full self-start sm:w-auto"
               {...external}
             >
               Já tenho e quero manutenção
@@ -124,28 +59,30 @@ export default function Home() {
       </section>
 
       {/* ---------- Contato: o letreiro ---------- */}
-      <section id="contato" className="bg-azul px-5 py-20 md:px-10 lg:py-28">
+      <section id="contato" className="bg-noite px-5 py-16 md:px-10 lg:py-20">
         <div className="mx-auto max-w-[1440px]">
           <h2 className="text-section">Chame no WhatsApp</h2>
-          <p className="mt-4 text-lead text-branco/80">
-            Diga o que quer proteger. Atendemos Caruaru e região.
-          </p>
+          <div className="mt-4 flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
+            <p className="text-lead text-branco/80">
+              Diga o que quer proteger. Atendemos Caruaru e região.
+            </p>
+            <Button
+              href={whatsapp()}
+              size="lg"
+              className="order-last w-full self-start sm:w-auto"
+              {...external}
+            >
+              <Zap className="size-6" />
+              Agendar visita técnica
+            </Button>
+          </div>
           <a
             href={whatsapp()}
             {...external}
-            className="mt-7 block font-display text-[min(14.6vw,13.4rem)] leading-[0.9] font-extrabold tracking-[-0.02em] whitespace-nowrap hover:underline hover:decoration-[0.05em] hover:underline-offset-[0.1em]"
+            className="mt-9 block font-display text-[min(14.6vw,13.4rem)] leading-[0.9] font-extrabold tracking-[-0.02em] whitespace-nowrap hover:underline hover:decoration-[0.05em] hover:underline-offset-[0.1em]"
           >
             {WHATSAPP_DISPLAY}
           </a>
-          <Button
-            href={whatsapp()}
-            size="lg"
-            className="mt-9 w-full sm:w-auto"
-            {...external}
-          >
-            <Zap className="size-6" />
-            Agendar visita técnica
-          </Button>
         </div>
       </section>
     </>
@@ -156,16 +93,13 @@ const etapas = [
   {
     titulo: "Visita",
     texto: "Olhamos o local com você antes do orçamento.",
-    cor: "bg-s2 text-white",
   },
   {
     titulo: "Orçamento",
     texto: "Você fica sabendo o que vai em cada ponto.",
-    cor: "bg-ambar text-noite",
   },
   {
     titulo: "Instalação",
     texto: "Passamos os cabos, fixamos e deixamos tudo configurado.",
-    cor: "bg-branco text-noite",
   },
 ];

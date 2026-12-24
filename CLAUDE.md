@@ -30,8 +30,8 @@ Auditar `out/` servido como arquivo é o que mais se aproxima do site publicado.
 ## O que essa página tem de particular na hora de auditar
 
 - **Espere a intro sair** (~3,6s) antes de julgar o topo.
-- **As demonstrações só mudam ao toque.** Para ver porta aberta, portão correndo ou
-  faísca, clique no botão do bloco antes do print.
+- **Alarme e portão disparam sozinhos uma vez**, quando o bloco aparece (o portão
+  leva ~3s para abrir). A faísca da cerca só sai no toque do botão.
 - **A auditoria falha (exit 1) se a página rolar de lado** em qualquer
   breakpoint, e imprime quem transbordou. Esse defeito não aparece em print
   nenhum — o navegador só oferece uma barra de rolagem —, e já apareceu duas
@@ -77,4 +77,5 @@ trocar uma imagem — os componentes apontam para as derivadas, não para os
 originais.
 
 `scripts/prep_noite.py` faz a casa à noite do topo e `scripts/prep_banco.py`
-trata as fotos de banco (este precisa também de `opencv`).
+trata as fotos de banco. `scripts/prep_cenas.py` faz a garagem, a porta e o muro
+dos blocos. Os dois últimos precisam também de `opencv`.

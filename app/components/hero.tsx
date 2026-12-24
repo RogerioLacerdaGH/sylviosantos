@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import Button from "./button";
 import Cerca from "./cerca";
 import Zap from "./zap";
@@ -13,6 +13,7 @@ import styles from "./hero.module.css";
 const ETIQUETAS = [
   { nome: "Cerca elétrica", x: 34, y: 19 },
   { nome: "Alarme", x: 11, y: 57 },
+  { nome: "Câmera", x: 40, y: 61 },
   { nome: "Portão automático", x: 71.5, y: 67 },
 ];
 
@@ -47,6 +48,8 @@ export default function Hero() {
             <Cerca />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className={styles.sirene} src={asset("/images/web/alarme.webp")} alt="" />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img className={styles.camera} src={asset("/images/web/camera.webp")} alt="" />
             {ETIQUETAS.map((e) => (
               <span
                 key={e.nome}
@@ -57,67 +60,14 @@ export default function Hero() {
               </span>
             ))}
           </div>
-          <div className={styles.camera} data-depth="1">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={asset("/images/web/camera.webp")} alt="" />
-            <span className={styles.etiqueta} style={{ left: "6%", top: "104%" }}>
-              Câmera
-            </span>
-          </div>
         </div>
       </div>
 
-      <Telemetria />
     </section>
   );
 }
 
-/* ---------------------------------------------------------------------------
-   Telemetria da base do feed. O relógio começa com traços e só ganha valor no
-   cliente: hora renderizada no servidor não bate com a do visitante e o React
-   acusa divergência de hidratação.
-   --------------------------------------------------------------------------- */
-function Telemetria() {
-  const [relogio, setRelogio] = useState({
-    data: "--/--/----",
-    hora: "--:--:--",
-  });
-
-  useEffect(() => {
-    const tick = () => {
-      const agora = new Date();
-      setRelogio({
-        data: agora.toLocaleDateString("pt-BR"),
-        hora: agora.toLocaleTimeString("pt-BR"),
-      });
-    };
-    tick();
-    const id = setInterval(tick, 1000);
-    return () => clearInterval(id);
-  }, []);
-
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between gap-4 px-[clamp(20px,3vw,30px)] pb-[clamp(18px,2.4vw,26px)] font-mono text-hud uppercase text-branco/70 [text-shadow:0_1px_6px_rgb(0_0_0/0.8)]"
-    >
-      {/* Em tela estreita sobra rótulo para uma linha só: setor e data saem, o
-          que identifica o canal e a hora fica. Duas linhas de telemetria
-          encostariam na borda de baixo. */}
-      <span className="flex items-center gap-2">
-        <span className="rec-dot size-[9px] shrink-0 rounded-full bg-s2" />
-        gravando
-      </span>
-      <span className="tabular-nums">
-        <span className="hidden sm:inline">{relogio.data} </span>
-        {relogio.hora}
-      </span>
-    </div>
-  );
-}
-
-/* Profundidade: a câmera, mais perto de quem olha, anda mais que a casa. Um
-   único requestAnimationFrame escreve os transforms, e ele só roda enquanto
+/* Profundidade: a casa acompanha de leve o ponteiro. Um único requestAnimationFrame escreve os transforms, e ele só roda enquanto
    há movimento a fazer. */
 function useParallax(cena: React.RefObject<HTMLDivElement | null>) {
   useEffect(() => {

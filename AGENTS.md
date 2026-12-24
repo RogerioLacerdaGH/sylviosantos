@@ -32,4 +32,4 @@ tokens do Tailwind em `app/globals.css` (bloco `@theme`).
 Imagens: `public/images/` são os originais; a página carrega as derivadas de
 `public/images/web/`, geradas por `python3 scripts/prep_imagens.py`. Trocou uma
 imagem, rode o script. Fotos de banco ficam em `public/images/banco/` e passam
-por `python3 scripts/prep_banco.py`.
+por `python3 scripts/prep_banco.py` ou `prep_cenas.py`.

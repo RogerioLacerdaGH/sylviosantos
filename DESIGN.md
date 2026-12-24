@@ -170,7 +170,8 @@ empresa instala, cada coisa com o nome em cima.
   escurecida e luzes acesas. Não há filtro de CSS por cima.
 - **A cerca é desenhada** (`app/components/cerca.tsx`): dois lances em cima do
   muro, hastes, isoladores, cinco fios com folga e placa. As peças ficam num
-  `<defs>` só; `CercaPerto` reaproveita tudo no bloco da cerca.
+  `<defs>` só; `CercaPerto` reaproveita tudo no bloco da cerca. O metal é fosco
+  e quente, porque a luz da casa vem de baixo: nada de azul nem de branco nele.
 - **A intro** (`app/intro.tsx` + `intro-cena.ts`) é o monograma em 3D num shader
   próprio, sem biblioteca: faíscas correm os dois "S", o emblema acende e pousa
   na marca da barra. O contorno é o do Orbitron e não muda. Dura 3,5s; toque,
@@ -183,14 +184,23 @@ empresa instala, cada coisa com o nome em cima.
 
 ## 7. Os blocos de serviço
 
-`app/components/servico.tsx` monta o bloco; `demos.tsx` tem as demonstrações.
+`app/components/servicos.tsx` tem os quatro. **Cada um tem a sua composição**,
+tirada do que ele é; não volte para o molde "quadro de um lado, texto do outro"
+repetido quatro vezes, que é o que dá cara de página gerada.
 
-- Ordem: título, uma frase, demonstração, botão. No desktop, duas colunas que
-  alternam de lado.
-- A demonstração se explica parada e responde ao toque. Nenhuma tem som.
-- **Câmeras:** a tela do celular é um furo na foto da mão; o que aparece atrás é
-  HTML. Mudou a foto, confira a posição da tela impressa pelo `prep_banco.py`.
-- **Portão:** a folha que corre é o próprio recorte da foto da casa.
+- **Câmeras:** a mão com o celular, encostada na base do bloco. A tela é um furo
+  na foto; o que aparece atrás é HTML. Mudou a foto, confira a posição da tela
+  impressa pelo `prep_banco.py`.
+- **Alarme:** foto na largura toda, com o texto na parte escura dela. A sirene
+  toca sozinha uma vez, por alguns segundos, quando o bloco aparece.
+- **Cerca:** faixa de ponta a ponta, título em cima e botões embaixo.
+- **Portão:** quadro dominante. A folha é o recorte da própria foto da casa e a
+  garagem atrás dela também é foto. Abre sozinho **uma vez**, na primeira vez
+  que a pessoa chega; se ela já mexeu no botão, não.
+- **Ambiente é foto, nunca desenho.** Porta, garagem, carro e parede desenhados
+  em CSS ou SVG já foram feitos aqui e recusados. Só a cerca é desenhada, porque
+  precisa casar com o muro.
+- Nenhuma demonstração tem som.
 - `rec-dot` pisca em `steps(1)`: é LED, não respiração.
 
 ---
@@ -230,8 +240,8 @@ Três pastas, papéis distintos:
   `python3 scripts/prep_imagens.py`. É o que a página carrega.
 
 - `public/images/banco/` — fotos de banco (Unsplash, uso comercial livre),
-  tratadas por `python3 scripts/prep_banco.py`. O endereço de cada uma está no
-  cabeçalho do script. Só entra foto com licença clara e sem marca d'água.
+  tratadas por `python3 scripts/prep_banco.py` e `prep_cenas.py`. O endereço de cada uma está no
+  cabeçalho dos scripts. Só entra foto com licença clara e sem marca d'água.
 
 O `prep_imagens.py` faz duas coisas: derruba o fundo chapado das artes de fabricante
 (branco ou verde, que sobre o noturno viram um retângulo aceso) e converte

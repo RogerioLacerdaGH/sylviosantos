@@ -1,0 +1,52 @@
+/* Texto da placa e o choque que corre no fio. O desenho está no cerca.tsx. */
+.placa {
+  font: 800 17px var(--font-display);
+  fill: #17130e;
+}
+.placaMenor {
+  font: 800 14px var(--font-display);
+  letter-spacing: 0.04em;
+  fill: #17130e;
+}
+
+.choque {
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 5;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .choque {
+    animation: corre 8.5s linear infinite;
+  }
+}
+@keyframes corre {
+  0% {
+    stroke-dashoffset: 5;
+    opacity: 1;
+  }
+  26% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  27%,
+  100% {
+    stroke-dashoffset: -100;
+    opacity: 0;
+  }
+}
+
+.faisca {
+  opacity: 0;
+  animation: estala 0.9s linear both;
+}
+@keyframes estala {
+  0%, 14%, 30%, 52% { opacity: 1; }
+  8%, 22%, 42%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faisca {
+    opacity: 1;
+    animation: none;
+  }
+}

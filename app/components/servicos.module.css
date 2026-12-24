@@ -1,0 +1,230 @@
+/* ---------------------------- câmeras ---------------------------- */
+/* A tela é um furo na foto da mão (scripts/prep_banco.py diz onde); as câmeras
+   ficam por trás dela, em unidades do próprio container. */
+.mao {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 990 / 950;
+  width: 118%;
+  max-width: 46rem;
+  margin-left: -15%;
+}
+.mao > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tela {
+  position: absolute;
+  left: 33%;
+  top: 4%;
+  width: 43%;
+  height: 92.4%;
+  overflow: hidden;
+  border-radius: 5cqw;
+  background: #0b1220;
+  display: flex;
+  flex-direction: column;
+}
+.barra {
+  padding: 6.2cqw 0 1.8cqw;
+  text-align: center;
+  font: 600 3.4cqw/1 var(--font-sans);
+}
+.principal {
+  position: relative;
+  flex: 1;
+  background-repeat: no-repeat;
+  background-color: #101c33;
+}
+.rec,
+.hora {
+  position: absolute;
+  bottom: 1.6cqw;
+  padding: 0.7cqw 1.4cqw;
+  background: rgb(7 10 15 / 0.78);
+  font: 400 2.9cqw/1.2 var(--font-mono);
+}
+.rec {
+  left: 1.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+.rec i {
+  width: 1.7cqw;
+  height: 1.7cqw;
+  border-radius: 50%;
+  background: var(--color-s2);
+}
+.hora {
+  right: 1.6cqw;
+  font-variant-numeric: tabular-nums;
+}
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4cqw;
+  padding: 1.6cqw 1.6cqw 3.6cqw;
+}
+.vista {
+  cursor: pointer;
+  background: #1c2b47;
+  color: #edf2f7;
+  font: 600 3cqw/1.2 var(--font-sans);
+  padding-bottom: 1.1cqw;
+}
+.vista span {
+  display: block;
+  aspect-ratio: 16 / 9.5;
+  margin-bottom: 1cqw;
+  background-repeat: no-repeat;
+  background-color: #101c33;
+}
+.vista[aria-pressed="true"] {
+  background: #edf2f7;
+  color: var(--color-noite);
+}
+
+/* ---------------------------- alarme ---------------------------- */
+.sala {
+  position: relative;
+  height: 27rem;
+  overflow: hidden;
+}
+/* Tem a proporção da foto: a sirene fica em % dela. */
+.quadro {
+  position: absolute;
+  right: -3.5rem;
+  top: 0;
+  height: 100%;
+  aspect-ratio: 1800 / 1256;
+}
+.porta {
+  width: 100%;
+  height: 100%;
+  mix-blend-mode: screen;
+}
+.sirene {
+  position: absolute;
+  left: 60%;
+  top: 10%;
+  width: 11%;
+  filter: brightness(1.5) drop-shadow(0 0 1px rgb(255 214 160 / 0.5));
+}
+/* A luz da sirene: bate na parede, na porta e no chão. */
+.vermelho {
+  position: absolute;
+  inset: -20% -10% -10% 0;
+  background: radial-gradient(
+    52% 60% at 56% 32%,
+    rgb(225 29 46 / 0.75) 0,
+    rgb(170 14 28 / 0.4) 34%,
+    transparent 100%
+  );
+  mix-blend-mode: screen;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+[data-tocando] .vermelho {
+  opacity: 0.8;
+}
+
+/* ---------------------------- cerca ---------------------------- */
+.muro {
+  height: 16.25rem;
+  margin-top: 2.25rem;
+}
+
+/* ---------------------------- portão ---------------------------- */
+.portao {
+  align-self: start;
+  overflow: hidden;
+  margin-inline: -1.25rem;
+  background: linear-gradient(#0b1730, #1d3a6b);
+}
+.portao svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.portao svg svg {
+  overflow: hidden;
+}
+.folha {
+  transition: transform 2.4s cubic-bezier(0.45, 0.05, 0.4, 1);
+}
+.portao[data-aberto="true"] .folha {
+  transform: translateX(655px);
+}
+.farois {
+  opacity: 0;
+  mix-blend-mode: screen;
+  transition: opacity 0.25s;
+}
+.portao[data-aberto="true"] .farois {
+  opacity: 1;
+  transition: opacity 0.35s 2.1s;
+}
+
+@media (min-width: 768px) {
+  .portao {
+    margin-inline: 0;
+  }
+  .sala {
+    height: 34rem;
+  }
+  .quadro {
+    right: 0;
+  }
+}
+@media (min-width: 1024px) {
+  .mao {
+    width: 100%;
+    margin-left: auto;
+  }
+  .sala {
+    position: absolute;
+    inset: 0;
+    height: auto;
+  }
+  .quadro {
+    right: max(0px, calc((100vw - 1700px) / 2));
+    top: -5%;
+    height: 114%;
+  }
+  .muro {
+    height: clamp(20rem, 27vw, 32rem);
+    margin-top: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-tocando] .vermelho {
+    animation: pulsa 0.8s ease-in-out infinite;
+  }
+  [data-tocando] .sirene {
+    animation: treme 0.12s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folha,
+  .portao[data-aberto="true"] .farois {
+    transition: none;
+  }
+}
+@keyframes pulsa {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes treme {
+  25% {
+    transform: translate(1px, -1px) rotate(0.5deg);
+  }
+  75% {
+    transform: translate(-1px, 1px) rotate(-0.5deg);
+  }
+}
