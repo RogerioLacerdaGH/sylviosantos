@@ -1,0 +1,295 @@
+/* ---------------------------- câmeras ---------------------------- */
+/* A tela é um furo na foto da mão (scripts/prep_banco.py diz onde); as câmeras
+   ficam por trás dela, em unidades do próprio container. */
+.mao {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 990 / 950;
+  width: 118%;
+  max-width: 46rem;
+  margin-left: -15%;
+}
+.mao > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.tela {
+  position: absolute;
+  left: 33%;
+  top: 4%;
+  width: 43%;
+  height: 92.4%;
+  overflow: hidden;
+  border-radius: 5cqw;
+  background: #0b1220;
+  display: flex;
+  flex-direction: column;
+}
+.barra {
+  padding: 6.2cqw 0 1.8cqw;
+  text-align: center;
+  font: 600 3.4cqw/1 var(--font-sans);
+}
+.principal {
+  position: relative;
+  flex: 1;
+  background-repeat: no-repeat;
+  background-color: #101c33;
+}
+.rec,
+.hora {
+  position: absolute;
+  bottom: 1.6cqw;
+  padding: 0.7cqw 1.4cqw;
+  background: rgb(7 10 15 / 0.78);
+  font: 400 2.9cqw/1.2 var(--font-mono);
+}
+.rec {
+  left: 1.6cqw;
+  display: flex;
+  align-items: center;
+  gap: 1.2cqw;
+}
+.rec i {
+  width: 1.7cqw;
+  height: 1.7cqw;
+  border-radius: 50%;
+  background: var(--color-s2);
+}
+.hora {
+  right: 1.6cqw;
+  font-variant-numeric: tabular-nums;
+}
+.grade {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.4cqw;
+  padding: 1.6cqw 1.6cqw 3.6cqw;
+}
+.vista {
+  cursor: pointer;
+  background: #1c2b47;
+  color: #edf2f7;
+  font: 600 3cqw/1.2 var(--font-sans);
+  padding-bottom: 1.1cqw;
+}
+.vista span {
+  display: block;
+  aspect-ratio: 16 / 9.5;
+  margin-bottom: 1cqw;
+  background-repeat: no-repeat;
+  background-color: #101c33;
+}
+.vista[aria-pressed="true"] {
+  background: #edf2f7;
+  color: var(--color-noite);
+}
+
+/* ---------------------------- alarme ---------------------------- */
+.alarme {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 13 / 10;
+  overflow: hidden;
+  border-radius: var(--radius-lamina);
+  background: linear-gradient(#f6e7cf 0 84%, #b98c5e 84% 85%, #d0a374 85%);
+}
+.batente {
+  position: absolute;
+  left: 9%;
+  top: 9%;
+  width: 34%;
+  height: 76%;
+  border: 1.7cqw solid #fff;
+  border-bottom: 0;
+  background: #0d1730;
+  perspective: 120cqw;
+  box-shadow: 0 0 0 1px rgb(90 60 30 / 0.18);
+}
+.escuro {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(200deg, #20355f, #070d1c 70%);
+}
+.folha {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  gap: 6%;
+  padding: 11% 14%;
+  background: linear-gradient(90deg, #7d4a2a, #96603a 60%, #8a5531);
+  transform-origin: left;
+  transition: transform 0.7s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.folha i {
+  border: 0.7cqw solid #6b3d20;
+  border-right-color: #ad7549;
+  border-bottom-color: #ad7549;
+}
+.folha b {
+  position: absolute;
+  right: 5%;
+  top: 50%;
+  width: 7%;
+  height: 7%;
+  border-radius: 9px;
+  background: #f1d9a0;
+}
+.alarme[data-aberta="true"] .folha {
+  transform: rotateY(-58deg);
+}
+.sensor,
+.sensorPar {
+  position: absolute;
+  z-index: 2;
+  right: 3%;
+  top: 2.5%;
+  width: 21%;
+  height: 4.6%;
+  border-radius: 2px;
+  background: #fff;
+  box-shadow: 0 1px 4px rgb(0 0 0 / 0.5);
+}
+.sensorPar {
+  right: 27%;
+  width: 11%;
+  transition: opacity 0.2s;
+}
+.sensor::after {
+  content: "";
+  position: absolute;
+  right: 12%;
+  top: 28%;
+  width: 1.3cqw;
+  height: 1.3cqw;
+  border-radius: 50%;
+  background: #1fae54;
+}
+.alarme[data-aberta="true"] .sensor::after {
+  background: var(--color-s2);
+  box-shadow: 0 0 0 1.1cqw rgb(225 29 46 / 0.35);
+}
+.alarme[data-aberta="true"] .sensorPar {
+  opacity: 0;
+}
+.sirene {
+  position: absolute;
+  right: 5%;
+  top: 14%;
+  width: 40%;
+}
+.sirene img {
+  position: relative;
+  width: 100%;
+  height: auto;
+}
+.ondas i {
+  position: absolute;
+  left: 18%;
+  top: 42%;
+  width: 60%;
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  border: 1.1cqw solid var(--color-s2);
+  opacity: 0;
+}
+.alarme[data-aberta="true"] .ondas i {
+  opacity: 0.55;
+}
+.ondas i:nth-child(2) {
+  width: 95%;
+}
+.ondas i:nth-child(3) {
+  width: 130%;
+}
+.estado {
+  position: absolute;
+  right: 5%;
+  bottom: 20%;
+  padding: 0.5rem 0.9rem;
+  background: #147a3c;
+  color: #fff;
+  font: 600 clamp(1rem, 3.6cqw, 1.4rem) / 1.15 var(--font-display);
+  text-transform: uppercase;
+}
+.alarme[data-aberta="true"] .estado {
+  background: var(--color-s2);
+}
+
+/* ---------------------------- cerca ---------------------------- */
+.cerca {
+  aspect-ratio: 460 / 260;
+  overflow: hidden;
+  border-radius: var(--radius-lamina);
+  background: linear-gradient(#0b1730, #1d3a6b);
+}
+
+/* ---------------------------- portão ---------------------------- */
+.portao {
+  overflow: hidden;
+  border-radius: var(--radius-lamina);
+}
+.portao svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.folhaPortao {
+  transition: transform 2.2s cubic-bezier(0.45, 0.05, 0.4, 1);
+}
+.portao[data-aberto="true"] .folhaPortao {
+  transform: translateX(600px);
+}
+
+@media (min-width: 1024px) {
+  .mao {
+    width: 100%;
+    margin-left: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .alarme[data-aberta="true"] .ondas i {
+    animation: onda 1s ease-out infinite;
+  }
+  .ondas i:nth-child(2) {
+    animation-delay: 0.15s !important;
+  }
+  .ondas i:nth-child(3) {
+    animation-delay: 0.3s !important;
+  }
+  .alarme[data-aberta="true"] .sirene img {
+    animation: treme 0.12s linear infinite;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .folha,
+  .folhaPortao {
+    transition: none;
+  }
+}
+@keyframes onda {
+  0% {
+    opacity: 0;
+    scale: 0.8;
+  }
+  35% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    scale: 1.1;
+  }
+}
+@keyframes treme {
+  25% {
+    transform: translate(1px, -1px) rotate(0.5deg);
+  }
+  75% {
+    transform: translate(-1px, 1px) rotate(-0.5deg);
+  }
+}

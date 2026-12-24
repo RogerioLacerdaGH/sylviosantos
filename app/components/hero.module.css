@@ -1,357 +1,198 @@
 /* ---------------------------------------------------------------------------
-   Hero: o feed de CFTV. Ver DESIGN.md §6.
-
-   O palco tem o dobro da altura da tela e o feed fica grudado no topo: é essa
-   folga que vira pista de corrida para o parallax de scroll. Sem os 200svh o
-   feed sai da tela antes de a câmera terminar o movimento.
+   Topo: texto de um lado, a casa protegida do outro. Ver DESIGN.md §6.
+   Nada passa por trás do texto.
    --------------------------------------------------------------------------- */
+.feed {
+  position: relative;
+  overflow: hidden;
+  padding-top: var(--spacing-nav);
+  background:
+    radial-gradient(70% 60% at 72% 62%, #1d3a6b 0%, transparent 75%),
+    linear-gradient(180deg, #0a1428 0%, #10203f 70%, var(--color-noite) 100%);
+}
+
+.conteudo {
+  position: relative;
+  z-index: 2;
+  padding: 2rem 1.25rem 0;
+}
+@media (min-width: 768px) {
+  .conteudo {
+    padding-inline: 2.5rem;
+  }
+}
+
+/* A cena tem a proporção da foto e tudo dentro dela é posicionado em %, então
+   casa, cerca, câmera e etiquetas nunca se desencontram. */
 .palco {
   position: relative;
-  height: 200svh;
+  margin-top: 3.4rem;
 }
-
-.feed {
-  position: sticky;
-  top: 0;
-  height: 100svh;
-  overflow: hidden;
-  background: radial-gradient(
-    120% 90% at 50% 10%,
-    #12203a 0%,
-    var(--color-azul) 45%,
-    var(--color-noite) 100%
-  );
-}
-
 .cena {
+  position: relative;
+  width: 128%;
+  margin-left: -20%;
+  aspect-ratio: 16 / 9;
+}
+.casa {
   position: absolute;
   inset: 0;
-}
-
-/* Cada camada é 12% maior que a tela e começa deslocada em -6%: é a margem
-   que o parallax consome. Sem ela, deslocar a camada mostraria a borda. */
-.camada {
-  position: absolute;
-  left: -6%;
-  top: -6%;
-  width: 112%;
-  height: 112%;
   will-change: transform;
-  transform: translate3d(0, 0, 0);
 }
-
-.camada img,
-.camada svg {
+.casa > img:first-child,
+.casa > svg {
   position: absolute;
-  display: block;
-}
-
-/* --- 1 · fundo: a casa, virada para a noite ------------------------------ */
-/* O render original é de dia. Dessaturar, escurecer e empurrar o contraste é
-   o que transforma o meio-dia em madrugada; o véu azul por cima fecha a cor.
-   O blur de 1.5px é distância, não defeito: desfoque por profundidade engana o
-   olho mais que o próprio deslocamento. */
-
-/* A margem de 6% das outras camadas aqui seria zoom gratuito: com depth 0.05
-   esta camada anda no máximo ~15px (13 de scroll, 2 de ponteiro). Trocando
-   percentual por pixel, a folga é exatamente a necessária e a casa aparece no
-   menor aumento que ainda cobre a tela. */
-.fundo {
-  --folga: 20px;
-  left: calc(-1 * var(--folga));
-  top: calc(-1 * var(--folga));
-  width: calc(100% + 2 * var(--folga));
-  height: calc(100% + 2 * var(--folga));
-}
-
-/* `contain`, não `cover`: a foto é 16:9 e a tela quase nunca é. Com `cover` o
-   navegador amplia até encher o lado que sobra e come o resto — em retrato
-   chegava a cortar três quartos da largura, e o que restava era um pedaço de
-   portão. Aqui a casa entra inteira, no menor aumento que a enquadra, e a
-   faixa que sobra é o gradiente do próprio feed. Letterbox não é defeito
-   nesta página: é o que um monitor de segurança faz com um sinal 16:9. */
-.fundo img {
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: contain;
-  object-position: 50% 50%;
-  filter: grayscale(0.5) saturate(0.65) brightness(0.56) contrast(1.2)
-    blur(1.5px);
+}
+.casa > img:first-child {
+  mask-image: linear-gradient(to bottom, #000 80%, transparent 99%);
 }
 
-/* Em retrato a faixa fica baixa e sobra muito vazio em volta, o que deixava
-   uma emenda horizontal visível onde a foto começa e termina. Aqui a caixa
-   passa a ter a proporção da própria foto (largura cheia, altura automática),
-   então a máscara cai exatamente nas bordas dela em qualquer aparelho — e a
-   faixa dissolve no gradiente em vez de encostar nele. Ela sobe para a metade
-   de cima, onde não briga com a headline nem com os botões. */
-@media (max-aspect-ratio: 1/1) {
-  .fundo img {
-    top: 19%;
-    bottom: auto;
-    height: auto;
-    mask-image: linear-gradient(
-      to bottom,
-      transparent 0,
-      #000 22%,
-      #000 78%,
-      transparent 100%
-    );
-  }
+.placa {
+  font: 800 17px var(--font-display);
+  fill: #0a0d12;
+}
+.placaMenor {
+  font: 800 11px var(--font-display);
+  letter-spacing: 0.1em;
+  fill: #0a0d12;
 }
 
-.fundo::after {
-  content: "";
+.camera {
   position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    180deg,
-    rgb(10 20 38 / 0.55) 0%,
-    rgb(8 14 26 / 0.7) 55%,
-    rgb(7 10 15 / 0.92) 100%
-  );
+  right: 4%;
+  top: -21%;
+  width: 24%;
+  will-change: transform;
 }
-
-/* --- 2 · cerca: barreira desenhada, de borda a borda -------------------- */
-/* Largura cheia e altura automática: o desenho escala com a tela mantendo a
-   proporção, então a malha nunca estica. Sem filtro — as cores já saem dos
-   tokens do sistema. */
-.cerca svg {
-  left: 0;
-  bottom: 0;
-  width: 100%;
-  height: auto;
-}
-
-/* Em retrato a mesma proporção deixaria a cerca com uns 100px de altura, uma
-   tira no rodapé. Alargando o desenho para além da tela ela volta a ter porte
-   de cerca — é o mesmo efeito de aproximar a câmera do muro. */
-@media (max-aspect-ratio: 1/1) {
-  .cerca svg {
-    left: -45%;
-    width: 190%;
-  }
-}
-
-/* --- 3 · câmera: o objeto principal, e o único que pode ter luz própria --- */
-/* A largura precisa caber junto com o recuo da direita: a arte tem a chapa de
-   fixação no canto e, passando de ~26%, ela sai pela borda da tela e a câmera
-   parece apoiada em nada. */
 .camera img {
-  right: 3%;
-  top: 6%;
-  width: clamp(190px, 26%, 520px);
-  filter: saturate(0.35) brightness(0.82) contrast(1.08)
-    drop-shadow(0 30px 40px rgb(0 0 0 / 0.65));
+  display: block;
+  width: 100%;
+  filter: drop-shadow(0 18px 22px rgb(0 0 0 / 0.5));
 }
 
-/* --- 4 · sensor de presença: o objeto que a casa tem por dentro ---------- */
-/* Sendo branco, ele se desenha sozinho contra o noturno — a sirene preta que
-   ocupava esta camada só existia à custa de um halo vermelho atrás dela. Aqui
-   o freio é o oposto: sem escurecer, o sensor ficaria mais claro que a câmera
-   e roubaria o ponto focal da cena. */
-.sensor img {
-  right: 13%;
-  top: 44%;
-  width: clamp(44px, 6%, 104px);
-  filter: saturate(0.25) brightness(0.66) contrast(1.05)
-    drop-shadow(0 18px 26px rgb(0 0 0 / 0.6));
+.sirene {
+  position: absolute;
+  left: 8.6%;
+  top: 44.5%;
+  width: 5.4%;
 }
 
-/* O halo de detecção. Ele nasce no `::before`, que pinta antes do <img> da
-   mesma camada, então fica atrás do sensor sem precisar de z-index — e sobe
-   junto no parallax, como parte do objeto.
-
-   O pulso é suave, não liga-desliga: quem pisca duro nesta tela é o ponto de
-   REC, e um segundo estrobo — ainda por cima num halo grande — vira ruído. */
-.sensor::before {
+/* Etiqueta: o nome do equipamento, com um ponto aceso do lado dele. */
+.etiqueta {
+  position: absolute;
+  display: none;
+  align-items: center;
+  gap: 0.5rem;
+  transform: translate(-50%, -50%);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-lamina);
+  background: var(--color-branco);
+  color: var(--color-noite);
+  font: 600 1.06rem/1.1 var(--font-display);
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgb(0 0 0 / 0.4);
+}
+.etiqueta::before {
   content: "";
-  position: absolute;
-  right: 9%;
-  top: 40%;
-  width: clamp(120px, 15%, 260px);
-  aspect-ratio: 1;
+  width: 0.5rem;
+  height: 0.5rem;
   border-radius: 50%;
-  background: radial-gradient(
-    circle,
-    rgb(225 29 46 / 0.42) 0%,
-    rgb(225 29 46 / 0) 68%
-  );
+  background: var(--color-s2);
+}
+
+.choque {
+  stroke-dasharray: 5 95;
+  stroke-dashoffset: 5;
+  opacity: 0;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sensor::before {
-    animation: detecta 2s ease-in-out infinite;
+  .choque {
+    animation: corre 8.5s linear infinite;
   }
 }
-
-@keyframes detecta {
-  0%,
-  100% {
-    opacity: 0.28;
-    transform: scale(0.9);
-  }
-  50% {
-    opacity: 1;
-    transform: scale(1.06);
-  }
-}
-
-/* Em tela estreita o texto ocupa a largura inteira e o sensor caía em cima do
-   parágrafo. Ele desce para a faixa vazia ao lado dos botões. */
-@media (max-width: 767px) {
-  .sensor img {
-    top: 70%;
-    right: 13%;
-    width: clamp(38px, 12%, 76px);
-  }
-
-  /* O halo acompanha o sensor: solto, ele ficaria brilhando no meio do
-     parágrafo. */
-  .sensor::before {
-    top: 66%;
-    right: 6%;
-    width: clamp(96px, 30%, 190px);
-  }
-}
-
-/* --- 5 · névoa: o primeiro plano, sem imagem ---------------------------- */
-/* É a camada que vende a profundidade, porque passa "na frente" de quem olha.
-   Desfocada de propósito: primeiro plano fora de foco é gramática de lente. */
-.nevoa {
-  background:
-    radial-gradient(
-      60% 26% at 22% 96%,
-      rgb(22 35 58 / 0.55) 0%,
-      transparent 70%
-    ),
-    radial-gradient(
-      55% 24% at 82% 100%,
-      rgb(22 35 58 / 0.5) 0%,
-      transparent 70%
-    ),
-    linear-gradient(to top, rgb(14 23 36 / 0.95) 0%, transparent 34%);
-  filter: blur(5px);
-  opacity: 0.75;
-}
-
-/* ---------------------------------------------------------------------------
-   Efeitos de câmera — a assinatura. Nada aqui captura ponteiro.
-   --------------------------------------------------------------------------- */
-.fx {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.grao {
-  opacity: 0.16;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.vinheta {
-  background: radial-gradient(
-    75% 65% at 50% 45%,
-    transparent 40%,
-    rgb(3 6 12 / 0.85) 100%
-  );
-}
-
-.varredura {
-  background: linear-gradient(
-    to bottom,
-    transparent 46%,
-    rgb(225 29 46 / 0.16) 50%,
-    transparent 54%
-  );
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .grao {
-    animation: tremula 0.6s steps(2) infinite;
-  }
-
-  .varredura {
-    animation: varre 7s linear infinite;
-  }
-}
-
-@keyframes tremula {
-  to {
-    transform: translate3d(3px, -2px, 0);
-  }
-}
-
-@keyframes varre {
+@keyframes corre {
   0% {
-    transform: translateY(-60%);
+    stroke-dashoffset: 5;
+    opacity: 1;
   }
+  26% {
+    stroke-dashoffset: -100;
+    opacity: 1;
+  }
+  27%,
   100% {
-    transform: translateY(60%);
+    stroke-dashoffset: -100;
+    opacity: 0;
   }
 }
 
-/* ---------------------------------------------------------------------------
-   Moldura e HUD. As cantoneiras ficam nos quatro cantos; a telemetria só na
-   base — em cima ela colidiria com a nav.
-   --------------------------------------------------------------------------- */
-.moldura {
-  position: absolute;
-  inset: clamp(14px, 2vw, 22px);
-  /* A barra do topo é fixa e passa por cima do feed: sem descer a moldura, as
-     cantoneiras de cima ficam atrás do vidro dela. */
-  top: calc(var(--spacing-nav) + clamp(14px, 2vw, 22px));
-  pointer-events: none;
+.faisca {
+  opacity: 0;
+  animation: estala 0.9s linear both;
+}
+@keyframes estala {
+  0%, 14%, 30%, 52% { opacity: 1; }
+  8%, 22%, 42%, 100% { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .faisca {
+    opacity: 1;
+    animation: none;
+  }
 }
 
-.canto {
-  position: absolute;
-  width: 34px;
-  height: 34px;
-  border: 2px solid rgb(237 242 247 / 0.5);
+@media (min-width: 640px) {
+  .etiqueta {
+    display: inline-flex;
+  }
+  .cena {
+    width: 104%;
+    margin-left: -2%;
+  }
+  .palco {
+    margin-top: 6rem;
+  }
 }
 
-.tl {
-  top: 0;
-  left: 0;
-  border-right: 0;
-  border-bottom: 0;
-}
-
-.tr {
-  top: 0;
-  right: 0;
-  border-left: 0;
-  border-bottom: 0;
-}
-
-.bl {
-  bottom: 0;
-  left: 0;
-  border-right: 0;
-  border-top: 0;
-}
-
-.br {
-  bottom: 0;
-  right: 0;
-  border-left: 0;
-  border-top: 0;
-}
-
-/* ---------------------------------------------------------------------------
-   Conteúdo. O JS escreve `transform` e `opacity` aqui, então nenhuma animação
-   CSS pode tocar este elemento: com `fill: both` ela venceria o estilo inline
-   para sempre e mataria o parallax. Quem faz a entrada são os filhos.
-   --------------------------------------------------------------------------- */
-.conteudo {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  padding: 0 clamp(24px, 7vw, 120px);
-  max-width: 820px;
-  will-change: transform, opacity;
+@media (min-width: 1024px) {
+  .feed {
+    height: 100svh;
+    min-height: 640px;
+    max-height: 1080px;
+  }
+  .conteudo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    max-width: calc(39vw + 1rem);
+    padding: 0 0 3rem max(2.5rem, calc((100vw - 1360px) / 2));
+  }
+  .palco {
+    position: absolute;
+    right: -1.5%;
+    bottom: 0;
+    width: 66%;
+    margin: 0;
+  }
+  .cena {
+    width: 100%;
+    margin: 0;
+  }
+  .casa > img:first-child {
+    mask-image: linear-gradient(to bottom, #000 80%, transparent 99%),
+      linear-gradient(to right, transparent 0, #000 7%);
+    mask-composite: intersect;
+  }
+  .camera {
+    top: -24%;
+    right: 1.5%;
+    width: 27%;
+  }
 }

@@ -1,11 +1,8 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-/* Variantes do DESIGN.md §5. Só existem três, e a hierarquia é rígida:
-   `primary` é o vermelho de alerta e só aparece uma vez por tela cheia;
-   `outline` é o par dele; `ghost` é link com cara de botão, para ação
-   terciária. Não existe botão sólido claro — branco cheio sobre o noturno
-   vira farol e rouba a hierarquia do vermelho. */
-type Variant = "primary" | "outline" | "ghost";
+/* Variantes do DESIGN.md §5. Um botão cheio por bloco de cor: `primary` sobre
+   fundo escuro ou claro, `escuro` sobre vermelho e âmbar, `outline` é o par. */
+type Variant = "primary" | "escuro" | "outline";
 
 /* Tamanho e variante moram em dimensões separadas de propósito: variante só
    cuida de cor e borda, tamanho só de padding. Assim nenhum consumidor precisa
@@ -21,7 +18,7 @@ type Size = "md" | "lg";
    Uma lista com "transform" não pega nenhuma das duas e o deslocamento salta
    num frame enquanto a cor leva 180ms. */
 const base =
-  "inline-flex min-h-11 items-center justify-center gap-2 rounded-lamina border-[1.5px] font-display text-[1rem] font-semibold uppercase leading-none tracking-[0.06em] transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
+  "inline-flex min-h-14 items-center justify-center gap-2 rounded-lamina border-[1.5px] font-display text-[1.25rem] font-semibold uppercase leading-none tracking-[0.03em] transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98]";
 
 const variants: Record<Variant, string> = {
   primary:
@@ -30,7 +27,8 @@ const variants: Record<Variant, string> = {
      colocaria dois botões sólidos lado a lado e empataria a leitura. */
   outline:
     "border-branco/35 text-branco hover:border-ambar hover:text-ambar",
-  ghost: "border-transparent px-0! text-nevoa hover:text-branco",
+  /* Sobre o vermelho, o âmbar e o claro: quem se destaca é o noturno. */
+  escuro: "border-transparent bg-noite text-branco hover:bg-aco",
 };
 
 const sizes: Record<Size, string> = {
@@ -81,22 +79,5 @@ export function IconButton({
     >
       {children}
     </button>
-  );
-}
-
-export function Arrow({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={2}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      className={className}
-    >
-      <path d="M5 12h14M13 6l6 6-6 6" />
-    </svg>
   );
 }

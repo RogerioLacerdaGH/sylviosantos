@@ -45,13 +45,14 @@ const HERO = "main section[aria-label='Apresentação']";
 
 const SECTIONS = [
   { name: "nav", selector: "header nav", note: "barra reta colada no topo, borda inferior, blur" },
-  { name: "hero", selector: HERO, note: "feed de CFTV: 5 camadas, cantoneiras, REC e timecode" },
-  { name: "metodo", selector: "#metodo", note: "manifesto + lista numerada de etapas" },
-  { name: "servicos", selector: "#servicos", note: "4 canais com visor, cantoneiras e headline fantasma" },
-  { name: "instalacao", selector: "#instalacao", note: "dois painéis com foto de fundo, chip e CTA" },
-  { name: "equipamentos", selector: "#equipamentos", note: "folha de especificação: painel azul, chaves em mono" },
-  { name: "contato", selector: "#contato", note: "CTA final, único vermelho sólido da tela" },
-  { name: "footer", selector: "footer", note: "painel azul, 4 colunas, divisor, placa de localidade" },
+  { name: "hero", selector: HERO, note: "casa à noite, cerca no muro, câmera e etiquetas" },
+  { name: "cameras", selector: "#cameras", note: "mão com o celular: 4 câmeras, tocar troca a principal" },
+  { name: "alarme", selector: "#alarme", note: "porta, sensor e sirene" },
+  { name: "cerca", selector: "#cerca", note: "close da cerca desenhada" },
+  { name: "portao", selector: "#portao", note: "portão que corre, sobre a foto de dia" },
+  { name: "como-funciona", selector: "#como-funciona", note: "instalador + três passos" },
+  { name: "contato", selector: "#contato", note: "telefone em letreiro" },
+  { name: "footer", selector: "footer", note: "uma linha: marca, serviços e WhatsApp" },
 ];
 
 /* O Chromium depende de libs (libnspr4, libnss3, libatk…) que não vêm no WSL e
@@ -110,27 +111,15 @@ const HOVERS = [
   },
   {
     name: "botao-contorno",
-    selector: `${HERO} a[href='#servicos']`,
-    frame: HERO,
+    selector: "#como-funciona a[href*='wa.me']",
+    frame: "#como-funciona",
     note: "contorno e texto viram âmbar, sem preencher",
-  },
-  {
-    name: "canal",
-    selector: "#servicos article:first-of-type",
-    frame: "#servicos",
-    note: "cantoneiras acendem em vermelho, foto amplia, título sublinha",
-  },
-  {
-    name: "painel-instalacao",
-    selector: "#instalacao article:first-of-type",
-    frame: "#instalacao",
-    note: "foto de fundo amplia, cantoneiras acendem",
   },
   {
     name: "link-nav",
     selector: "header nav ul a",
     frame: "header nav",
-    note: "sublinhado cresce da esquerda e o texto clareia",
+    note: "o texto clareia",
   },
   {
     name: "whatsapp-nav",

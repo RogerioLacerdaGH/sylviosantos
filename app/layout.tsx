@@ -30,17 +30,34 @@ const tech = Share_Tech_Mono({
   variable: "--font-tech",
 });
 
+/* Endereço público: a imagem de compartilhamento só funciona com URL absoluta. */
+const SITE = "https://rogeriolacerdagh.github.io/sylviosantos/";
+const TITULO = "Sylvio Santos: câmera, alarme, cerca elétrica e portão em Caruaru";
+const DESCRICAO =
+  "Vendemos e instalamos câmeras, alarme, cerca elétrica e motor de portão em Caruaru e região. Agende uma visita pelo WhatsApp.";
+
 export const metadata: Metadata = {
-  title: "Sylvio Santos Segurança Eletrônica — Caruaru-PE",
-  description:
-    "Venda e instalação de CFTV, alarmes, cerca elétrica e motores de portão em Caruaru e região.",
+  title: TITULO,
+  description: DESCRICAO,
+  alternates: { canonical: SITE },
   openGraph: {
-    title: "Sylvio Santos Segurança Eletrônica",
-    description:
-      "Venda e instalação de CFTV, alarmes, cerca elétrica e motores de portão em Caruaru-PE.",
+    title: TITULO,
+    description: DESCRICAO,
+    url: SITE,
+    siteName: "Sylvio Santos Segurança Eletrônica",
     locale: "pt_BR",
     type: "website",
+    images: [
+      {
+        url: `${SITE}images/og.jpg`,
+        width: 1200,
+        height: 630,
+        type: "image/jpeg",
+        alt: "Casa à noite com câmera e cerca elétrica instaladas",
+      },
+    ],
   },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({

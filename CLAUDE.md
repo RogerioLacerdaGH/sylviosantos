@@ -29,19 +29,9 @@ Auditar `out/` servido como arquivo é o que mais se aproxima do site publicado.
 
 ## O que essa página tem de particular na hora de auditar
 
-- **A primeira captura de cada página é lenta.** O hero rasteriza cinco camadas
-  com blur, grayscale e drop-shadow; por isso o `shoot()` usa timeout de 90s em
-  vez dos 30s padrão do Playwright. Se voltar a estourar, o caminho é aliviar as
-  imagens (`scripts/prep_imagens.py`), não subir mais o teto.
-- **No print de página inteira o hero deixa um vão preto.** É esperado: o palco
-  tem 200svh e o feed é `sticky`, que em `fullPage` pinta na posição inicial.
-  Para julgar o hero de verdade, use `secao-hero.png` ou um print de viewport.
-- **O conteúdo do hero some conforme a página rola** — é o efeito pretendido.
-  Qualquer print que envolva o hero precisa estar em `scrollY = 0`, e depois
-  esperar ~800ms para a interpolação do parallax assentar.
-- **Seções fora da viewport aparecem vazias em `fullPage`.** É o `reveal`
-  (`animation-timeline: view()`), que fica no estado inicial. Julgue seção por
-  seção nos prints de `secao-*`.
+- **Espere a intro sair** (~2,6s) antes de julgar o topo.
+- **As demonstrações só mudam ao toque.** Para ver porta aberta, portão correndo ou
+  faísca, clique no botão do bloco antes do print.
 - **A auditoria falha (exit 1) se a página rolar de lado** em qualquer
   breakpoint, e imprime quem transbordou. Esse defeito não aparece em print
   nenhum — o navegador só oferece uma barra de rolagem —, e já apareceu duas
@@ -71,8 +61,8 @@ nada: se ela contiver código-fonte em vez do site, o Pages passa a mostrar o
 descarta a pasta `_next/` e o site sobe sem CSS nem JavaScript.
 
 O que mais quebra aqui: **caminho absoluto de imagem**. O `basePath` do Next
-não alcança o `src` de uma `<img>` escrita à mão, e é isso que as camadas do
-hero e os visores dos canais usam. Toda referência a `public/` passa por
+não alcança o `src` de uma `<img>` escrita à mão, e é isso que a cena
+do topo e as demonstrações usam. Toda referência a `public/` passa por
 `asset()` (`app/lib/asset.ts`) — sem isso o site sobe sem nenhuma imagem, e só
 em produção, quando ele mora num subdiretório.
 
@@ -85,3 +75,6 @@ Nada de rota de API, server action ou revalidação: qualquer um deles quebra o
 originais em `public/images/`. Precisa de `pillow` e `numpy`. Rode sempre que
 trocar uma imagem — os componentes apontam para as derivadas, não para os
 originais.
+
+`scripts/prep_noite.py` faz a casa à noite do topo e `scripts/prep_banco.py`
+trata as fotos de banco (este precisa também de `opencv`).
