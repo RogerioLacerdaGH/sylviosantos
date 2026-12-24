@@ -33,10 +33,6 @@
   --color-s2-texto: #ff4b57;
   --color-ambar: #f5b301;
 
-  /* Superfície clara: só no bloco do portão, com texto `noite`. */
-  --color-claro: #edf2f7;
-  --color-ardosia: #3b4a5e;
-
   /* Marca — exclusivo do monograma SS, nunca como cor de UI */
   --color-brand-red: #eb001b;
   --color-brand-yellow: #f79e1b;
@@ -152,11 +148,6 @@
     outline-offset: 3px;
   }
 
-  /* No bloco âmbar o foco âmbar some; no claro ele fica fraco. */
-  .bg-ambar :focus-visible,
-  .bg-claro :focus-visible {
-    outline-color: var(--color-noite);
-  }
 }
 
 /* ---------------------------------------------------------------------------

@@ -130,11 +130,11 @@ export function DemoCerca() {
 
 /* ---------------------------- portão ---------------------------- */
 
-/* Recorte da foto de dia, nas coordenadas dela (1600x900). A folha do portão é
+/* Recorte da casa do topo, nas coordenadas dela (1600x900). A folha do portão é
    o próprio pedaço da foto, que corre para o lado; atrás, a garagem. */
 export function DemoPortao() {
   const [aberto, setAberto] = useState(false);
-  const foto = asset("/images/web/casa.webp");
+  const foto = asset("/images/web/casa_noite.webp");
   return (
     <div>
       <div className={styles.portao} data-aberto={aberto}>
@@ -144,20 +144,20 @@ export function DemoPortao() {
               <rect x="815" y="422" width="655" height="317" />
             </clipPath>
             <linearGradient id="parede" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#fff3dc" />
-              <stop offset="1" stopColor="#d9c4a2" />
+              <stop offset="0" stopColor="#e9cfa2" />
+              <stop offset="1" stopColor="#a5855a" />
             </linearGradient>
             <linearGradient id="piso" x1="0" x2="0" y1="0" y2="1">
-              <stop offset="0" stopColor="#8f8a84" />
-              <stop offset="1" stopColor="#c9c4bd" />
+              <stop offset="0" stopColor="#5d5348" />
+              <stop offset="1" stopColor="#8d7b66" />
             </linearGradient>
           </defs>
           <image href={foto} width="1600" height="900" />
           <g clipPath="url(#vao)">
-            <rect x="815" y="422" width="655" height="317" fill="#b9a68a" />
-            <path d="M815 422h655l-90 34H905z" fill="#efe6d6" />
-            <path d="M815 422 905 456v196l-90 87z" fill="#bfa984" />
-            <path d="M1470 422l-90 34v196l90 87z" fill="#cbb591" />
+            <rect x="815" y="422" width="655" height="317" fill="#6d573b" />
+            <path d="M815 422h655l-90 34H905z" fill="#c9ae84" />
+            <path d="M815 422 905 456v196l-90 87z" fill="#7c6445" />
+            <path d="M1470 422l-90 34v196l90 87z" fill="#8a7050" />
             <rect x="905" y="456" width="475" height="196" fill="url(#parede)" />
             <path d="M905 652h475l90 87H815z" fill="url(#piso)" />
             <rect x="1062" y="440" width="160" height="7" rx="3" fill="#fff" />

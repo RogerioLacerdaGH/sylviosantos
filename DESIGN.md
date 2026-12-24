@@ -14,13 +14,13 @@ escala tipográfica dentro de um componente. Se falta um token, adicione ao
 
 O site é **uma casa protegida, mostrada em quatro demonstrações**. Quem abre
 precisa entender em segundos o que a empresa faz: câmera, alarme, cerca elétrica
-e portão automático. Por isso cada serviço ocupa um bloco inteiro, tem **uma cor
-só dele** e mostra o equipamento funcionando, com um botão para a pessoa mexer.
+e portão automático. Por isso cada serviço ocupa um bloco inteiro e mostra o equipamento funcionando, com um botão para a pessoa mexer.
 
 Três consequências práticas:
 
-- **Uma cor por serviço.** Câmeras `aco`, alarme `s2`, cerca `ambar`, portão
-  `claro`. A cor vai de borda a borda; não existe card dentro do bloco.
+- **Fundo sóbrio, sempre.** Azul puxado para o preto: `noite`, `azul` e `aco` se
+  revezam entre os blocos. **Nunca fundo vermelho, amarelo ou claro**: é empresa
+  de segurança. A cor fica nos botões, nos números e dentro das cenas.
 - **Nada é redondo.** Equipamento de segurança tem canto vivo.
 - **Título diz o que a pessoa ganha**, em palavra de conversa. Sem rótulo em cima
   do título, sem numeração de canal, sem telemetria de enfeite. "Gravando" e
@@ -75,8 +75,7 @@ esses corpos, o layout muda, não o corpo.
 | ------------ | --------- | ------------------------------------------- |
 | `noite`      | `#070A0F` | Fundo de página. É o preto da casa.         |
 | `azul`       | `#0E1724` | Painel elevado: rodapé, folha de spec.      |
-| `aco`        | `#16233A` | Bloco das câmeras.                          |
-| `claro`      | `#EDF2F7` | Bloco do portão, com texto `noite` e apoio `ardosia` (`#3B4A5E`). |
+| `aco`        | `#16233A` | Câmeras e portão, em degradê até `noite`.   |
 
 ### Traço
 
@@ -103,13 +102,12 @@ abaixo dos 4.5:1 que o texto de 11px do rodapé precisa.
 
 | Token       | Hex       | Regra                                                     |
 | ----------- | --------- | --------------------------------------------------------- |
-| `s2`        | `#E11D2E` | Ação, bloco do alarme e contato.                           |
+| `s2`        | `#E11D2E` | Ação e alerta: botão, sirene, REC. Nunca fundo de bloco.   |
 | `s2-quente` | `#F22C3D` | Só o hover do `s2`.                                        |
 | `s2-texto`  | `#FF4B57` | O vermelho em letra sobre o noturno (o `s2` não tem contraste). |
-| `ambar`     | `#F5B301` | Bloco da cerca e foco. Texto em cima dele é `noite`.       |
+| `ambar`     | `#F5B301` | Foco, número e placa. Nunca fundo de bloco.                |
 
-O vermelho é do **sistema**, não da marca. Sobre fundo vermelho ou âmbar o botão
-cheio é o `escuro`, porque vermelho sobre vermelho some.
+O vermelho é do **sistema**, não da marca.
 
 ### Marca
 
@@ -147,8 +145,7 @@ e vermelho saturados lado a lado vibram e o ícone some.
 
 | Variante  | Aparência                 | Quando                               |
 | --------- | ------------------------- | ------------------------------------ |
-| `primary` | `s2` sólido, texto branco | Sobre fundo escuro ou claro.         |
-| `escuro`  | `noite` sólido            | Sobre o vermelho e o âmbar.          |
+| `primary` | `s2` sólido, texto branco | A ação do bloco.                     |
 | `outline` | contorno `branco/35`      | O par da principal (manutenção).     |
 
 Retângulo de 2px, `font-display` 600, caixa alta, 20px, altura mínima 56px,
@@ -248,7 +245,7 @@ absoluto em `app/layout.tsx`. Mudou o topo, refaça a foto.
 
 - Branco puro como fundo ou como texto.
 - Raio entre 3px e 999px. Ou é lâmina, ou é círculo de estado.
-- Card dentro de bloco, ou bloco sem cor própria.
+- Card dentro de bloco, ou bloco com fundo colorido.
 - `s2` em letra sobre fundo escuro: use `s2-texto`.
 - Inventar preço, prazo, número de clientes ou certificação.
 - Cor de marca (`brand-*`) fora do monograma.

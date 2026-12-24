@@ -3,16 +3,16 @@ import Button from "./button";
 import Zap from "./zap";
 import { whatsapp, external } from "../lib/contact";
 
+/* Só os três planos escuros da casa: a cor fica nos botões e nas cenas. */
 const TONS = {
-  aco: { fundo: "bg-aco text-branco", apoio: "text-branco/85", botao: "primary" },
-  s2: { fundo: "bg-s2 text-white", apoio: "text-white", botao: "escuro" },
-  ambar: { fundo: "bg-ambar text-noite", apoio: "text-noite", botao: "escuro" },
-  claro: { fundo: "bg-claro text-noite", apoio: "text-ardosia", botao: "primary" },
+  noite: "bg-noite",
+  azul: "bg-azul",
+  aco: "bg-linear-to-b from-aco to-noite",
 } as const;
 
-/* Um serviço por bloco, cada um da sua cor: título que diz o que a pessoa
-   ganha, uma frase, a demonstração funcionando e o botão que abre o WhatsApp
-   já com o pedido escrito. No celular a demonstração vem antes do botão. */
+/* Um serviço por bloco: título que diz o que a pessoa ganha, uma frase, a
+   demonstração funcionando e o botão que abre o WhatsApp já com o pedido
+   escrito. No celular a demonstração vem antes do botão. */
 export default function Servico({
   id,
   tom,
@@ -38,15 +38,14 @@ export default function Servico({
   produto?: { src: string; alt: string; largura: number; altura: number };
   children: ReactNode;
 }) {
-  const t = TONS[tom];
   return (
-    <section id={id} className={`overflow-hidden ${t.fundo}`}>
+    <section id={id} className={`overflow-hidden ${TONS[tom]}`}>
       <div
         className={`mx-auto grid max-w-[1440px] gap-x-16 px-5 pt-16 md:px-10 lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-24 ${rente ? "pb-16 lg:pb-0" : "pb-16 lg:pb-24"} ${invertido ? "lg:grid-cols-[1.15fr_1fr]" : "lg:grid-cols-[1fr_1.15fr]"}`}
       >
         <div className={`lg:row-start-2 ${invertido ? "lg:col-start-2" : ""}`}>
           <h2 className="text-section text-balance">{titulo}</h2>
-          <p className={`mt-5 max-w-[32ch] text-lead ${t.apoio}`}>{texto}</p>
+          <p className="mt-5 max-w-[32ch] text-lead text-branco/80">{texto}</p>
         </div>
         <div
           className={`mt-10 lg:row-span-4 lg:row-start-1 lg:mt-0 ${rente ? "lg:self-end" : "lg:self-center"} ${invertido ? "lg:col-start-1" : "lg:col-start-2"}`}
@@ -58,7 +57,6 @@ export default function Servico({
         >
           <Button
             href={whatsapp(mensagem)}
-            variant={t.botao}
             size="lg"
             className="w-full sm:w-auto"
             {...external}

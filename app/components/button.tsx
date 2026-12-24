@@ -1,8 +1,7 @@
 import type { ComponentPropsWithoutRef, ReactNode } from "react";
 
-/* Variantes do DESIGN.md §5. Um botão cheio por bloco de cor: `primary` sobre
-   fundo escuro ou claro, `escuro` sobre vermelho e âmbar, `outline` é o par. */
-type Variant = "primary" | "escuro" | "outline";
+/* Variantes do DESIGN.md §5. Um `primary` por bloco; `outline` é o par dele. */
+type Variant = "primary" | "outline";
 
 /* Tamanho e variante moram em dimensões separadas de propósito: variante só
    cuida de cor e borda, tamanho só de padding. Assim nenhum consumidor precisa
@@ -27,8 +26,6 @@ const variants: Record<Variant, string> = {
      colocaria dois botões sólidos lado a lado e empataria a leitura. */
   outline:
     "border-branco/35 text-branco hover:border-ambar hover:text-ambar",
-  /* Sobre o vermelho, o âmbar e o claro: quem se destaca é o noturno. */
-  escuro: "border-transparent bg-noite text-branco hover:bg-aco",
 };
 
 const sizes: Record<Size, string> = {

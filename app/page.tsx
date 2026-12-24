@@ -35,7 +35,7 @@ export default function Home() {
 
       <Servico
         id="alarme"
-        tom="s2"
+        tom="noite"
         titulo="Abriu a porta, a sirene toca"
         texto="Sensores na porta e dentro de casa avisam na hora. Você liga e desliga pelo controle."
         botao="Quero alarme"
@@ -47,7 +47,7 @@ export default function Home() {
 
       <Servico
         id="cerca"
-        tom="ambar"
+        tom="azul"
         titulo="Quem tenta pular leva choque"
         texto="Hastes, fios e a central que liga a cerca, instalados no seu muro."
         botao="Quero cerca elétrica"
@@ -58,7 +58,7 @@ export default function Home() {
 
       <Servico
         id="portao"
-        tom="claro"
+        tom="aco"
         titulo="Abra o portão sem sair do carro"
         texto="Motor para portão de correr ou basculante, com controle remoto."
         botao="Quero motor de portão"
@@ -124,10 +124,10 @@ export default function Home() {
       </section>
 
       {/* ---------- Contato: o letreiro ---------- */}
-      <section id="contato" className="bg-s2 px-5 py-20 text-white md:px-10 lg:py-28">
+      <section id="contato" className="bg-azul px-5 py-20 md:px-10 lg:py-28">
         <div className="mx-auto max-w-[1440px]">
           <h2 className="text-section">Chame no WhatsApp</h2>
-          <p className="mt-4 text-lead">
+          <p className="mt-4 text-lead text-branco/80">
             Diga o que quer proteger. Atendemos Caruaru e região.
           </p>
           <a
@@ -139,12 +139,11 @@ export default function Home() {
           </a>
           <Button
             href={whatsapp()}
-            variant="escuro"
             size="lg"
             className="mt-9 w-full sm:w-auto"
             {...external}
           >
-            <Zap className="size-6 text-zap" />
+            <Zap className="size-6" />
             Agendar visita técnica
           </Button>
         </div>
@@ -167,6 +166,6 @@ const etapas = [
   {
     titulo: "Instalação",
     texto: "Passamos os cabos, fixamos e deixamos tudo configurado.",
-    cor: "bg-claro text-noite",
+    cor: "bg-branco text-noite",
   },
 ];
