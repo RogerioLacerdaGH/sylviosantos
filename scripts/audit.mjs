@@ -27,7 +27,9 @@ const SITE = join(ROOT, "out");
 const PORT = 3311;
 const BASE = `http://localhost:${PORT}`;
 
-/* A intro dura 2s: fade in até 0.4s, sustenta até 1.4s, fade out até 2s. */
+/* Estes frames são da versão simples da intro (movimento reduzido), que é CSS e
+   dá para cravar no instante. A cena 3D depende de placa de vídeo: confira num
+   navegador de verdade. */
 const INTRO_FRAMES = [
   { at: 250, name: "intro-01-fade-in", note: "fade in (~0,25s)" },
   { at: 800, name: "intro-02-cheia", note: "opacidade cheia (~0,8s)" },
@@ -190,9 +192,11 @@ async function main() {
     for (const frame of INTRO_FRAMES) {
       const page = await browser.newPage({
         viewport: { width: 1440, height: 900 },
+        reducedMotion: "reduce",
       });
       await page.goto(BASE, { waitUntil: "load" });
       await fontsReady(page);
+      await page.waitForSelector("[data-modo='simples']", { state: "attached" });
       await seekIntro(page, frame.at);
       await shoot(page, frame.name, frame.note, "Intro");
       await page.close();
@@ -363,6 +367,8 @@ async function seekIntro(page, ms) {
  */
 async function settle(page) {
   await fontsReady(page);
+  /* A cena 3D não é animação CSS: espera ela terminar. */
+  await page.waitForFunction(() => !document.querySelector("[data-modo='cena']"));
   await page.evaluate(() => {
     for (const anim of document.getAnimations()) {
       try {

@@ -29,7 +29,7 @@ Auditar `out/` servido como arquivo é o que mais se aproxima do site publicado.
 
 ## O que essa página tem de particular na hora de auditar
 
-- **Espere a intro sair** (~2,6s) antes de julgar o topo.
+- **Espere a intro sair** (~3,6s) antes de julgar o topo.
 - **As demonstrações só mudam ao toque.** Para ver porta aberta, portão correndo ou
   faísca, clique no botão do bloco antes do print.
 - **A auditoria falha (exit 1) se a página rolar de lado** em qualquer

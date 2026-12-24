@@ -138,6 +138,11 @@
     line-height: 1.02;
   }
 
+  /* Durante a intro a marca da barra espera: a da cena pousa no lugar dela. */
+  [data-intro] [data-marca-barra] {
+    opacity: 0;
+  }
+
   ::selection {
     background: var(--color-s2);
     color: #fff;

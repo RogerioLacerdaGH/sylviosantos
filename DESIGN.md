@@ -171,6 +171,11 @@ empresa instala, cada coisa com o nome em cima.
 - **A cerca é desenhada** (`app/components/cerca.tsx`): dois lances em cima do
   muro, hastes, isoladores, cinco fios com folga e placa. As peças ficam num
   `<defs>` só; `CercaPerto` reaproveita tudo no bloco da cerca.
+- **A intro** (`app/intro.tsx` + `intro-cena.ts`) é o monograma em 3D num shader
+  próprio, sem biblioteca: faíscas correm os dois "S", o emblema acende e pousa
+  na marca da barra. O contorno é o do Orbitron e não muda. Dura 3,5s; toque,
+  rolagem ou tecla pulam. Sem placa de vídeo ou com movimento reduzido, a marca
+  aparece parada; sem JavaScript, a página abre sozinha.
 - O movimento por ponteiro é leve e o `requestAnimationFrame` para quando a cena
   assenta. No toque não há parallax.
 
@@ -197,8 +202,8 @@ empresa instala, cada coisa com o nome em cima.
   relógio continua.
 - Hover fica com as variantes do Tailwind, que já se limitam a ponteiro fino
   (`@media (hover: hover)`) e portanto não disparam no toque.
-- `enter` = entrada no carregamento, só no topo, atrasada para o texto estar
-  pronto quando a intro abre. Os blocos não têm entrada por rolagem.
+- `enter` = entrada no carregamento, só no topo, para o texto estar pronto
+  quando a intro abre. Os blocos não têm entrada por rolagem.
 
 ---
 

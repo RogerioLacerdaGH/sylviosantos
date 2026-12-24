@@ -26,7 +26,8 @@ export default function Nav() {
       >
         <a
           href="#top"
-          className="group flex min-h-11 items-center gap-3"
+          data-marca-barra
+          className="group flex min-h-11 items-center gap-3 transition-opacity duration-200"
           aria-label="Sylvio Santos Segurança, página inicial"
         >
           <SSMark className="text-[34px] transition duration-300 group-hover:scale-110 [--ss-stroke:0.1em]" />
